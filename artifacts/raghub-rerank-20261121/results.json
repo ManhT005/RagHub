@@ -1,0 +1,5128 @@
+{
+  "created_at": "2026-11-21T01:33:35.145697+00:00",
+  "workspace_id": "1ae44a74-bf01-4cbf-9077-24916c42afb5",
+  "workspace": "RAGHub",
+  "index_name": "raghub_chunks_1ae44a74bf014cbf907724916c42afb5_v837a52092255",
+  "index_version": "837a5209-2255-4f8a-ab1e-523a62f47a88",
+  "embedding_fingerprint": "17613cb2f01ab38040bcdd4ae38278f0f10694a04352df5cba03255cc9c0d898",
+  "dimension": 3072,
+  "corpus_sha256": "2478524ec956f1fc161f862e2bd3e39c54b35f0aea177fca84e047c38589c2ae",
+  "ready_documents": 21,
+  "ready_chunks": 370,
+  "dataset_status": "draft_anchor_labels_not_human_reviewed",
+  "cases": [
+    {
+      "id": "raghub-001",
+      "question": "Tôi có tự đăng ký tài khoản RAGHub từ màn hình đăng nhập được không?",
+      "evidence_anchors": [
+        "Không có đăng ký công khai"
+      ],
+      "supporting_chunk_ids": [
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+        "de278f75-6d2b-5a18-a035-33744b3b1115",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056"
+      ],
+      "supporting_sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+          "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+          "content": "3. Tôi có thể tự đăng ký tài khoản không?\n\nKhông. RAGHub không có đăng ký công khai; Owner đầu tiên qua setup, tài khoản sau do ADMIN tạo."
+        },
+        {
+          "chunk_id": "de278f75-6d2b-5a18-a035-33744b3b1115",
+          "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+          "content": "Tổng quan\n\nRAGHub dùng tài khoản local, access token ngắn hạn và refresh cookie xoay vòng.\nKhông có đăng ký công khai. Tài khoản đầu tiên được tạo bởi setup; các tài khoản\ntiếp theo do ADMIN tạo trong Console."
+        },
+        {
+          "chunk_id": "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+          "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+          "content": "Không có đăng ký công khai\n\n- Người dùng không thể tự tạo tài khoản từ màn hình đăng nhập.\n- Owner đầu tiên được tạo duy nhất qua `/setup` hoặc CLI bootstrap hợp lệ.\n- ADMIN tạo các tài khoản còn lại tại `/system/users`.\n- Tài khoản mới phải đổi mật khẩu theo chính sách của tổ chức nếu được yêu cầu."
+        }
+      ]
+    },
+    {
+      "id": "raghub-002",
+      "question": "Access token và phiên refresh mặc định tồn tại bao lâu?",
+      "evidence_anchors": [
+        "15 phút",
+        "7 ngày"
+      ],
+      "supporting_chunk_ids": [
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+        "d74f51db-2086-5754-965d-3d483dcbe10b"
+      ],
+      "supporting_sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "bc481132-12eb-539a-b7ed-810ff27def55",
+          "source": "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+          "content": "Bảo mật mật khẩu và session\n\n- Mật khẩu băm bằng Argon2.\n- Access token mặc định 15 phút.\n- Refresh session mặc định 7 ngày.\n- Refresh token lưu server dưới dạng hash và xoay vòng.\n- Cookie `HttpOnly`, `SameSite=Lax`, `Secure` ngoài development/test.\n- Đổi/reset mật khẩu thu hồi phiên cũ.\n- Logout thu hồi session hiện tại."
+        },
+        {
+          "chunk_id": "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+          "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+          "content": "Access token và refresh cookie\n\n- Access token mặc định hết hạn sau 15 phút.\n- Refresh session mặc định tồn tại 7 ngày.\n- Refresh token được lưu server dưới dạng hash và xoay vòng khi refresh.\n- Cookie refresh có `HttpOnly` và `SameSite=Lax`.\n- Cookie có `Secure` ở môi trường ngoài development/test.\n- Trình duyệt không cho JavaScript đọc cookie `HttpOnly`.\n- Tái sử dụng refresh token đã bị thu hồi có thể thu hồi toàn bộ session người dùng."
+        },
+        {
+          "chunk_id": "d74f51db-2086-5754-965d-3d483dcbe10b",
+          "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+          "content": "Từ khóa tra cứu\n\nđăng nhập, quên mật khẩu, đổi mật khẩu, access token 15 phút, refresh token 7 ngày,\nArgon2, HttpOnly, SameSite Lax, Secure cookie, đăng xuất, phiên RAGHub"
+        }
+      ]
+    },
+    {
+      "id": "raghub-003",
+      "question": "Mật khẩu của tài khoản Owner tạo qua setup phải dài bao nhiêu ký tự?",
+      "evidence_anchors": [
+        "12 đến 128"
+      ],
+      "supporting_chunk_ids": [
+        "36fa0d2d-7226-5820-afa4-6f42f3308961",
+        "eb899234-66c3-56a3-889f-2afb9096c950"
+      ],
+      "supporting_sources": [
+        "02-bat-dau-nhanh.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "36fa0d2d-7226-5820-afa4-6f42f3308961",
+          "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+          "content": "Chính sách mật khẩu theo luồng\n\n- Setup Owner: từ 12 đến 128 ký tự.\n- Tài khoản do ADMIN tạo: tối thiểu 8 ký tự trong UI hiện hành.\n- Đổi mật khẩu: tối thiểu 8 ký tự trong UI hiện hành.\n- Nên dùng trình quản lý mật khẩu và chuỗi dài, riêng biệt.\n- Không gửi mật khẩu qua chat, email thường hoặc tài liệu workspace.\n\nMật khẩu được băm bằng Argon2; hệ thống không lưu mật khẩu dạng rõ."
+        },
+        {
+          "chunk_id": "eb899234-66c3-56a3-889f-2afb9096c950",
+          "source": "02-bat-dau-nhanh.md",
+          "content": "Bước 1: khởi tạo cài đặt\n\n1. Mở `https://<ten-mien-raghub>/setup`.\n2. Chọn `Kiểm tra lại` nếu một dịch vụ bắt buộc chưa sẵn sàng.\n3. Nhập Email Owner.\n4. Tạo mật khẩu từ 12 đến 128 ký tự.\n5. Nhập tên tổ chức và slug chữ thường.\n6. Chọn Local AI, provider bên ngoài hoặc bỏ qua cấu hình AI.\n7. Xác nhận và chọn `Hoàn tất cài đặt`.\n\nOwner là tên trải nghiệm setup. Membership được tạo trong tổ chức là `ADMIN`.\nSau khi thành công, `/setup` không thể dùng để tạo Owner thứ hai."
+        }
+      ]
+    },
+    {
+      "id": "raghub-004",
+      "question": "Đổi mật khẩu xong thì các phiên đăng nhập cũ có còn dùng được không?",
+      "evidence_anchors": [
+        "Đổi mật khẩu thành công",
+        "thu hồi"
+      ],
+      "supporting_chunk_ids": [
+        "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d"
+      ],
+      "supporting_sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d",
+          "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+          "content": "Đổi mật khẩu khi đã đăng nhập\n\n1. Mở menu tài khoản ở góc trên.\n2. Chọn `Đổi mật khẩu`, hoặc mở `/app/security`.\n3. Nhập mật khẩu hiện tại.\n4. Nhập mật khẩu mới và xác nhận.\n5. Chọn `Đổi mật khẩu`.\n\nĐổi mật khẩu thành công thu hồi các phiên cũ. Phiên hiện tại nhận token mới."
+        }
+      ]
+    },
+    {
+      "id": "raghub-005",
+      "question": "Người có role WORKSPACE_ADMIN có tự nhìn thấy tất cả workspace không?",
+      "evidence_anchors": [
+        "WORKSPACE_ADMIN",
+        "Chỉ thấy workspace được gán"
+      ],
+      "supporting_chunk_ids": [
+        "27ef928d-92cb-5b88-8fc1-bb4296bb21ee"
+      ],
+      "supporting_sources": [
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "27ef928d-92cb-5b88-8fc1-bb4296bb21ee",
+          "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+          "content": "WORKSPACE_ADMIN\n\n- Không có quyền quản trị hệ thống mặc định.\n- Chỉ thấy workspace được gán.\n- Chỉ thực hiện hành động có permission tương ứng.\n- Không được xem hoặc quản lý provider credential cấp hệ thống.\n- Có thể được cấp nhiều hoặc ít quyền tùy nhiệm vụ."
+        }
+      ]
+    },
+    {
+      "id": "raghub-006",
+      "question": "Muốn gán và sửa quyền thành viên trong workspace thì cần quyền nào?",
+      "evidence_anchors": [
+        "member.manage",
+        "Gán"
+      ],
+      "supporting_chunk_ids": [
+        "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+        "4afc89fd-f656-5324-8b94-bc918442ce10"
+      ],
+      "supporting_sources": [
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+          "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+          "content": "Danh sách 11 quyền workspace\n\nRows 1-11\n| Permission | Nhãn UI | Ý nghĩa |\n|---|---|---|\n| `workspace.view` | Xem workspace | Mở workspace và xem thông tin cơ bản |\n| `workspace.edit` | Chỉnh sửa workspace | Sửa workspace, tạo/sửa chatbot, đổi chat/rerank |\n| `document.view` | Xem tài liệu | Xem danh sách, chi tiết và tải bản gốc |\n| `document.upload` | Tải tài liệu lên | Upload tài liệu mới |\n| `document.reindex` | Lập chỉ mục lại | Reindex hoặc retry tài liệu hợp lệ |\n| `document.delete` | Xóa tài liệu | Xóa mềm tài liệu và dữ liệu tìm kiếm liên quan |\n| `chat.use` | Chat với tri thức | Mở chat và gửi câu hỏi |\n| `ai.view` | Xem cấu hình AI | Xem model/cấu hình AI của workspace |\n| `ai.change_embedding` | Đổi embedding model | Đổi embedding và tốc độ embedding |\n| `member.view` | Xem thành viên | Xem danh sách thành viên workspace |\n| `member.manage` | Quản lý thành viên và quyền | Gán, sửa quyền hoặc gỡ thành viên |"
+        },
+        {
+          "chunk_id": "4afc89fd-f656-5324-8b94-bc918442ce10",
+          "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+          "content": "Gán người dùng vào workspace\n\n1. Mở `/app/workspaces/:workspaceId/members`.\n2. Chọn `+ Gán thành viên`.\n3. Chọn một thành viên đã tồn tại trong tổ chức.\n4. Chọn quyền cần thiết.\n5. Chọn `Lưu phân quyền`.\n\nChỉ người có `member.manage` hoặc ADMIN mới thấy và thực hiện thao tác quản lý."
+        }
+      ]
+    },
+    {
+      "id": "raghub-007",
+      "question": "RAGHub đang chia mỗi chunk bao nhiêu token và overlap bao nhiêu?",
+      "evidence_anchors": [
+        "450 token",
+        "60 token"
+      ],
+      "supporting_chunk_ids": [
+        "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+        "ca878263-b040-5a96-88f7-f67b6ced296e"
+      ],
+      "supporting_sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+          "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+          "content": "16. Chunk hiện được chia thế nào?\n\nMục tiêu 450 token, overlap 60 token và kích thước tối thiểu ưu tiên 80 token."
+        },
+        {
+          "chunk_id": "ca878263-b040-5a96-88f7-f67b6ced296e",
+          "source": "06-tai-lieu-upload-va-xu-ly.md",
+          "content": "Chunking hiện hành\n\n- Mục tiêu: 450 token mỗi chunk.\n- Overlap: 60 token.\n- Kích thước tối thiểu ưu tiên: 80 token.\n- Ranh giới trang/heading được giữ khi có thể.\n- Chiến lược nâng cao chưa phải tùy chọn chỉnh sửa trong UI."
+        }
+      ]
+    },
+    {
+      "id": "raghub-008",
+      "question": "Một PDF tối đa bao nhiêu trang và được OCR nhiều nhất bao nhiêu trang?",
+      "evidence_anchors": [
+        "PDF",
+        "70",
+        "50"
+      ],
+      "supporting_chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+        "1f369ee8-d622-5701-9996-26efdc8a1736"
+      ],
+      "supporting_sources": [
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+          "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+          "content": "12. Một PDF tối đa bao nhiêu trang?\n\nTối đa 70 trang; tối đa 50 trang cần OCR."
+        },
+        {
+          "chunk_id": "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+          "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+          "content": "PDF\n\n- Ưu tiên PDF có text có thể chọn.\n- Trích xuất bảng bằng parser PDF khi khả dụng.\n- PDF scan cần OCR được bật ở deployment.\n- Tổng số trang PDF tối đa: 70.\n- Số trang cần OCR tối đa: 50."
+        },
+        {
+          "chunk_id": "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+          "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+          "content": "Giới hạn cứng\n\nRows 1-11\n| Giới hạn | Giá trị |\n|---|---:|\n| Kích thước file nén/upload | 25 MiB |\n| Kích thước giải nén | 100 MiB |\n| Trang PDF | 70 |\n| Trang OCR | 50 |\n| Token trích xuất | 80.000 |\n| Chunk | 250 |\n| Sheet XLSX | 50 |\n| Ô XLSX có dữ liệu | 200.000 |\n| Tỷ lệ giải nén ZIP | 100:1 |\nGiới hạn được kiểm tra trước hoặc trong ingestion. Vượt giới hạn trả lỗi an toàn và\nkhông nên được giải quyết bằng retry; hãy chia nhỏ hoặc làm sạch file."
+        },
+        {
+          "chunk_id": "1f369ee8-d622-5701-9996-26efdc8a1736",
+          "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+          "content": "Từ khóa tra cứu\n\nPDF, TXT UTF-8, Markdown, DOCX, HTML, HTM, XLSX, giới hạn upload,\n25 MiB, 100 MiB, OCR vie eng, 70 trang, 250 chunks, macro blocked"
+        }
+      ]
+    },
+    {
+      "id": "raghub-009",
+      "question": "File Excel được phép có tối đa bao nhiêu sheet và bao nhiêu ô dữ liệu?",
+      "evidence_anchors": [
+        "50 sheet",
+        "200.000"
+      ],
+      "supporting_chunk_ids": [
+        "0aec7717-a62a-5863-897d-ddaeda64eda2"
+      ],
+      "supporting_sources": [
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "0aec7717-a62a-5863-897d-ddaeda64eda2",
+          "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+          "content": "XLSX\n\n- Đọc dữ liệu, không chạy công thức hoặc macro.\n- Tối đa 50 sheet.\n- Tối đa 200.000 ô có dữ liệu.\n- Workbook macro-enabled bị chặn.\n- Đặt tiêu đề cột rõ ràng và tránh merged cell phức tạp."
+        }
+      ]
+    },
+    {
+      "id": "raghub-010",
+      "question": "Tại sao nút tải tài liệu lên bị khóa khi workspace chưa chọn model embedding?",
+      "evidence_anchors": [
+        "document.upload",
+        "embedding model",
+        "reindex"
+      ],
+      "supporting_chunk_ids": [
+        "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+        "af461524-60d1-553e-8aeb-593a7f55700e",
+        "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd"
+      ],
+      "supporting_sources": [
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+          "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+          "content": "9. Vì sao nút upload bị vô hiệu?\n\nThường do thiếu `document.upload`, chưa có embedding model hoặc workspace đang reindex."
+        },
+        {
+          "chunk_id": "af461524-60d1-553e-8aeb-593a7f55700e",
+          "source": "06-tai-lieu-upload-va-xu-ly.md",
+          "content": "Điều kiện để upload\n\n- Có quyền `document.upload`.\n- Workspace đã chọn embedding model.\n- Workspace không ở trạng thái `REINDEXING`.\n- File thuộc định dạng được hỗ trợ.\n- Mỗi file không rỗng và không vượt giới hạn upload.\n\nNút `+ Tải tài liệu lên` có thể xuất hiện nhưng bị vô hiệu nếu workspace chưa sẵn sàng."
+        },
+        {
+          "chunk_id": "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+          "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+          "content": "Danh sách 11 quyền workspace\n\nRows 1-11\n| Permission | Nhãn UI | Ý nghĩa |\n|---|---|---|\n| `workspace.view` | Xem workspace | Mở workspace và xem thông tin cơ bản |\n| `workspace.edit` | Chỉnh sửa workspace | Sửa workspace, tạo/sửa chatbot, đổi chat/rerank |\n| `document.view` | Xem tài liệu | Xem danh sách, chi tiết và tải bản gốc |\n| `document.upload` | Tải tài liệu lên | Upload tài liệu mới |\n| `document.reindex` | Lập chỉ mục lại | Reindex hoặc retry tài liệu hợp lệ |\n| `document.delete` | Xóa tài liệu | Xóa mềm tài liệu và dữ liệu tìm kiếm liên quan |\n| `chat.use` | Chat với tri thức | Mở chat và gửi câu hỏi |\n| `ai.view` | Xem cấu hình AI | Xem model/cấu hình AI của workspace |\n| `ai.change_embedding` | Đổi embedding model | Đổi embedding và tốc độ embedding |\n| `member.view` | Xem thành viên | Xem danh sách thành viên workspace |\n| `member.manage` | Quản lý thành viên và quyền | Gán, sửa quyền hoặc gỡ thành viên |"
+        }
+      ]
+    },
+    {
+      "id": "raghub-011",
+      "question": "Sau khi upload, tài liệu đi qua những trạng thái nào trước khi sẵn sàng để chat?",
+      "evidence_anchors": [
+        "UPLOADED",
+        "CHUNKING",
+        "INDEXING"
+      ],
+      "supporting_chunk_ids": [
+        "2da1d157-71b9-5d48-9614-410dd4f4ffbb"
+      ],
+      "supporting_sources": [
+        "06-tai-lieu-upload-va-xu-ly.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "2da1d157-71b9-5d48-9614-410dd4f4ffbb",
+          "source": "06-tai-lieu-upload-va-xu-ly.md",
+          "content": "Các giai đoạn ingestion\n\nRows 1-8\n| Trạng thái kỹ thuật | Nhãn UI | Ý nghĩa |\n|---|---|---|\n| `UPLOADED` | Đã tải lên | File gốc đã được nhận |\n| `QUEUED` | Đang chờ | Công việc đang chờ worker |\n| `PARSING` | Đang đọc | Đang trích xuất nội dung |\n| `CHUNKING` | Đang chia chunks | Đang chia nội dung thành đoạn |\n| `EMBEDDING` | Đang embedding | Đang tạo vector |\n| `INDEXING` | Đang lập index | Đang ghi và xác nhận index |\n| `READY` | Sẵn sàng | Có thể dùng cho retrieval/chat |\n| `FAILED` | Thất bại | Xử lý dừng với mã lỗi an toàn |"
+        }
+      ]
+    },
+    {
+      "id": "raghub-012",
+      "question": "Nguồn trích dẫn trong câu trả lời do backend quản lý hay do model tự tạo?",
+      "evidence_anchors": [
+        "provenance",
+        "backend"
+      ],
+      "supporting_chunk_ids": [
+        "3acdce95-59db-5513-b802-18e75569505d",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b"
+      ],
+      "supporting_sources": [
+        "01-gioi-thieu-raghub.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "3acdce95-59db-5513-b802-18e75569505d",
+          "source": "08-tim-kiem-chat-va-trich-dan.md",
+          "content": "Tổng quan\n\nRAGHub kết hợp tìm kiếm từ khóa và vector, sau đó dùng các đoạn đã chọn làm context\ncho model chat. Citation provenance được backend tạo từ retrieval hits, không lấy từ\nnguồn do model tự bịa ra."
+        },
+        {
+          "chunk_id": "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+          "source": "01-gioi-thieu-raghub.md",
+          "content": "Tổng quan\n\nRAGHub là nền tảng hỏi đáp trên tài liệu theo mô hình Retrieval-Augmented Generation.\nHệ thống nhận tài liệu, xử lý thành các đoạn tìm kiếm, truy xuất bằng hybrid search\nvà truyền câu trả lời từ mô hình chat kèm provenance nguồn do backend kiểm soát."
+        }
+      ]
+    },
+    {
+      "id": "raghub-013",
+      "question": "Một stream SSE chat thành công gửi các loại sự kiện theo thứ tự nào?",
+      "evidence_anchors": [
+        "conversation",
+        "citations",
+        "usage",
+        "done"
+      ],
+      "supporting_chunk_ids": [
+        "1615655b-c6d4-584c-8d70-d9c7f8b27aa2"
+      ],
+      "supporting_sources": [
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "1615655b-c6d4-584c-8d70-d9c7f8b27aa2",
+          "source": "08-tim-kiem-chat-va-trich-dan.md",
+          "content": "Hợp đồng stream SSE\n\nLuồng thành công có thứ tự:\n\n1. `conversation`\n2. `citations`\n3. một hoặc nhiều `token`\n4. `usage`\n5. `done`\n\nNếu lỗi sau khi đã có token, stream kết thúc bằng `error`; backend không tự phát lại\ntừ đầu vì có thể tạo câu trả lời trùng hoặc không nhất quán."
+        }
+      ]
+    },
+    {
+      "id": "raghub-014",
+      "question": "Chatbot còn ở trạng thái bản nháp có thử chat nội bộ được không?",
+      "evidence_anchors": [
+        "Chat nội bộ",
+        "Bản nháp"
+      ],
+      "supporting_chunk_ids": [
+        "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+        "50a918d7-af75-53a0-812e-f03c53478ec4",
+        "fecea456-5db9-5d6b-98d5-ce87c4c2bc51",
+        "623edcc1-e7ba-51ac-958f-206789a42bca",
+        "60185b45-d248-5951-9217-681fd5f614ca",
+        "20cb2c41-b1ae-597a-9825-809635f14d81",
+        "8743528b-f921-5bfc-b6d7-7b3b6d375bc7",
+        "cdbb1f64-c6be-5440-a7fb-19f47b37fb36"
+      ],
+      "supporting_sources": [
+        "01-gioi-thieu-raghub.md",
+        "02-bat-dau-nhanh.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "09-quan-ly-chatbot.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+          "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+          "content": "19. Tôi có cần publish chatbot để thử chat nội bộ không?\n\nKhông. Người có `chat.use` có thể preview chatbot `Bản nháp`."
+        },
+        {
+          "chunk_id": "50a918d7-af75-53a0-812e-f03c53478ec4",
+          "source": "08-tim-kiem-chat-va-trich-dan.md",
+          "content": "Chat nội bộ\n\n1. Mở `/app/workspaces/:workspaceId/chat`.\n2. Chọn chatbot.\n3. Nhập câu hỏi tại `Câu hỏi`.\n4. Chọn `Gửi câu hỏi`.\n5. Theo dõi câu trả lời stream.\n6. Đọc dòng `Nguồn` nếu có.\n7. Chọn `Hội thoại mới` để reset conversation.\n\nChat nội bộ hỗ trợ preview chatbot `Bản nháp`. Publish không phải điều kiện cho luồng này."
+        },
+        {
+          "chunk_id": "fecea456-5db9-5d6b-98d5-ce87c4c2bc51",
+          "source": "09-quan-ly-chatbot.md",
+          "content": "Tổng quan\n\nChatbot là cấu hình hỏi đáp thuộc một workspace. Nó dùng model và active index của\nworkspace. Bản nháp dùng được cho chat nội bộ; xuất bản chỉ mở public widget/API."
+        },
+        {
+          "chunk_id": "623edcc1-e7ba-51ac-958f-206789a42bca",
+          "source": "09-quan-ly-chatbot.md",
+          "content": "Thử chat nội bộ\n\n1. Chọn chatbot trong dropdown.\n2. Đặt câu hỏi có đáp án đã biết.\n3. Kiểm tra text stream và `Nguồn`.\n4. Thử câu hỏi ngoài phạm vi.\n5. Chọn `Hội thoại mới` giữa hai kịch bản độc lập.\n\nChat nội bộ hoạt động khi chatbot còn `Bản nháp`. Đây là cách nghiệm thu trước publish."
+        },
+        {
+          "chunk_id": "60185b45-d248-5951-9217-681fd5f614ca",
+          "source": "09-quan-ly-chatbot.md",
+          "content": "Bản nháp\n\n- Có thể thử bằng chat nội bộ.\n- Public config/chat không hoạt động.\n- Chưa có embed key nếu chưa từng publish."
+        },
+        {
+          "chunk_id": "20cb2c41-b1ae-597a-9825-809635f14d81",
+          "source": "09-quan-ly-chatbot.md",
+          "content": "Từ khóa tra cứu\n\ntạo chatbot, bản nháp, đã xuất bản, chat nội bộ, hướng dẫn trả lời,\nsystem prompt, quản lý chatbot, xóa chatbot, cấu hình widget, thử chat"
+        },
+        {
+          "chunk_id": "8743528b-f921-5bfc-b6d7-7b3b6d375bc7",
+          "source": "02-bat-dau-nhanh.md",
+          "content": "Bước 6: tạo chatbot và thử chat nội bộ\n\n1. Chọn `Chat` trong workspace.\n2. Chọn `+ Tạo chatbot`.\n3. Nhập tên và hướng dẫn trả lời.\n4. Chọn chatbot vừa tạo.\n5. Nhập một câu hỏi có câu trả lời rõ trong tài liệu.\n6. Xác nhận câu trả lời và dòng `Nguồn` có tên tài liệu, trang nếu có.\n7. Chọn `Hội thoại mới` để kiểm tra một tình huống khác.\n\nChat nội bộ có thể dùng chatbot `Bản nháp`. Không cần xuất bản ở bước này."
+        },
+        {
+          "chunk_id": "cdbb1f64-c6be-5440-a7fb-19f47b37fb36",
+          "source": "01-gioi-thieu-raghub.md",
+          "content": "Chatbot\n\nChatbot thuộc một workspace, có tên và hướng dẫn trả lời. Chat nội bộ có thể dùng\nchatbot bản nháp. Trạng thái xuất bản chỉ mở quyền sử dụng qua public widget/API."
+        }
+      ]
+    },
+    {
+      "id": "raghub-015",
+      "question": "Origin cho widget có cho phép wildcard hoặc URL có đường dẫn không, và giới hạn bao nhiêu website?",
+      "evidence_anchors": [
+        "wildcard",
+        "20 origins"
+      ],
+      "supporting_chunk_ids": [
+        "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0"
+      ],
+      "supporting_sources": [
+        "10-nhung-widget-vao-website.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0",
+          "source": "10-nhung-widget-vao-website.md",
+          "content": "Exact origin\n\nOrigin hợp lệ chỉ gồm scheme, hostname và port nếu có:\n\n- Hợp lệ: `https://www.example.com`\n- Hợp lệ: `http://localhost:8081`\n- Không hợp lệ: URL có path, query, fragment, credentials hoặc wildcard.\n- Tối đa 20 origins cho một chatbot.\n- Scheme và port phải khớp chính xác với website thật.\n\nOrigin allowlist là kiểm soát trình duyệt/CORS, không xác thực danh tính. Client ngoài\ntrình duyệt có thể giả Origin; không công khai tài liệu riêng tư chỉ dựa vào allowlist."
+        }
+      ]
+    },
+    {
+      "id": "raghub-016",
+      "question": "Reload trang rồi có đọc lại raw embed key từ database được không?",
+      "evidence_anchors": [
+        "Database lưu hash",
+        "Raw key"
+      ],
+      "supporting_chunk_ids": [
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0"
+      ],
+      "supporting_sources": [
+        "10-nhung-widget-vao-website.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+          "source": "10-nhung-widget-vao-website.md",
+          "content": "Quy tắc key chỉ hiển thị một lần\n\n- Raw key và mã hoàn chỉnh chỉ trả khi publish lần đầu hoặc rotate.\n- Database lưu hash, không lưu raw key để đọc lại.\n- Sau reload, UI chỉ biết chatbot đã có key.\n- Nếu mất mã, phải `Tạo key mới` và cập nhật mọi website.\n- Không dùng embed key để gọi API quản trị."
+        }
+      ]
+    },
+    {
+      "id": "raghub-017",
+      "question": "Trong RAGHub thì PostgreSQL, MinIO, Elasticsearch và Redis lưu những loại dữ liệu nào?",
+      "evidence_anchors": [
+        "PostgreSQL:",
+        "MinIO:",
+        "Redis:"
+      ],
+      "supporting_chunk_ids": [
+        "97c938a8-b858-5c53-9861-00a468af2160"
+      ],
+      "supporting_sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "97c938a8-b858-5c53-9861-00a468af2160",
+          "source": "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+          "content": "Dữ liệu lưu ở đâu\n\n- PostgreSQL: identity, membership, metadata, cấu hình, job, conversation, usage.\n- MinIO: file nguồn.\n- Elasticsearch: chunks và index tìm kiếm.\n- Redis: queue, quota/admission, metrics tạm thời.\n- Ollama/Hugging Face volumes: model local nếu dùng.\n\nXóa một lớp mà không phối hợp các lớp khác có thể gây drift hoặc mất khả năng khôi phục."
+        }
+      ]
+    },
+    {
+      "id": "raghub-018",
+      "question": "Mất PROVIDER_MASTER_KEY có ảnh hưởng gì đến các API key đã lưu?",
+      "evidence_anchors": [
+        "PROVIDER_MASTER_KEY",
+        "giải mã"
+      ],
+      "supporting_chunk_ids": [
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875"
+      ],
+      "supporting_sources": [
+        "11-cau-hinh-ai-provider-va-model.md",
+        "16-backup-restore-nang-cap.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+          "source": "16-backup-restore-nang-cap.md",
+          "content": "Secret bắt buộc phải giữ\n\n- `APP_SECRET_KEY`: cần cho session/token đã lưu.\n- `PROVIDER_MASTER_KEY`: cần giải mã provider credential.\n\nMất hoặc thay `PROVIDER_MASTER_KEY` làm credential cũ không dùng được. Không chỉ backup\ndatabase mà bỏ hai khóa này. Đồng thời không đưa khóa vào corpus tài liệu."
+        },
+        {
+          "chunk_id": "f61c8169-82cf-5e08-85cb-42b6d237e875",
+          "source": "11-cau-hinh-ai-provider-va-model.md",
+          "content": "Credential và secret\n\n- Mỗi connection sở hữu credential riêng.\n- Credential được mã hóa bằng `PROVIDER_MASTER_KEY` trước khi lưu.\n- API response chỉ cho biết `has_secret`, không trả secret.\n- Khi sửa connection, để trường API key trống sẽ giữ key hiện tại.\n- Để đổi key, nhập giá trị mới và kiểm tra lại.\n- Không đặt key trong `config_json`.\n- Không dùng biến môi trường làm nguồn runtime ngầm sau khi đã quản lý connection.\n\nNếu mất `PROVIDER_MASTER_KEY`, credential đã lưu không thể giải mã. Bảo vệ key này\nngoài database backup."
+        }
+      ]
+    },
+    {
+      "id": "raghub-019",
+      "question": "Health ready đã xanh thì có chắc worker, Ollama và SMTP đều hoạt động không?",
+      "evidence_anchors": [
+        "health/ready",
+        "không kiểm tra"
+      ],
+      "supporting_chunk_ids": [
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "ec314728-3629-5a33-a66d-d5a34c6222f6",
+        "5791048f-991f-56db-bb49-f954cceb13c9",
+        "80f33d52-513c-5f34-84d1-198f894d894e"
+      ],
+      "supporting_sources": [
+        "12-local-ai-ollama-va-embedding.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "18-xu-ly-su-co.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+          "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+          "content": "38. `/health/ready` kiểm tra những gì?\n\nPostgreSQL, Redis, Elasticsearch và MinIO; không kiểm tra worker, Ollama, provider hoặc SMTP."
+        },
+        {
+          "chunk_id": "ec314728-3629-5a33-a66d-d5a34c6222f6",
+          "source": "18-xu-ly-su-co.md",
+          "content": "Health xanh nhưng tính năng vẫn lỗi\n\n`/health/ready` chỉ kiểm tra PostgreSQL, Redis, Elasticsearch và MinIO. Nó không kiểm tra\nworker, OCR, Ollama, SMTP hoặc provider cloud. Test từng lớp tương ứng."
+        },
+        {
+          "chunk_id": "5791048f-991f-56db-bb49-f954cceb13c9",
+          "source": "12-local-ai-ollama-va-embedding.md",
+          "content": "Lỗi thường gặp\n\n- `Install the local-ai optional dependency`: rebuild API/worker bằng target local-ai.\n- Ollama model không tìm thấy: chạy init hoặc cài từ tab Recommended/Manual.\n- Download treo: kiểm tra worker, cache writable, disk và network.\n- `LOCAL_MODEL_DISK_FULL`: giải phóng dung lượng an toàn, không xóa snapshot đang dùng.\n- Model đã tải nhưng picker trống: chưa đăng ký/health hoặc connection chưa `CONNECTED`.\n- Chat local lỗi nhưng health ready xanh: `/health/ready` không kiểm tra Ollama."
+        },
+        {
+          "chunk_id": "80f33d52-513c-5f34-84d1-198f894d894e",
+          "source": "14-van-hanh-he-thong-hang-ngay.md",
+          "content": "Health endpoint\n\n- `/health/live`: API process phản hồi.\n- `/health/ready`: kiểm tra PostgreSQL, Redis, Elasticsearch và MinIO.\n\n`/health/ready` không kiểm tra:\n\n- Celery worker hoặc worker-provider.\n- `worker-ocr`.\n- Ollama.\n- Provider cloud/model health.\n- SMTP.\n\nVì vậy readiness xanh không có nghĩa ingestion, OCR, email hoặc chat AI đều hoạt động."
+        }
+      ]
+    },
+    {
+      "id": "raghub-020",
+      "question": "Bật OCR cần image hỗ trợ ngôn ngữ nào và giới hạn xử lý mấy trang?",
+      "evidence_anchors": [
+        "vie+eng",
+        "50 trang"
+      ],
+      "supporting_chunk_ids": [
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec"
+      ],
+      "supporting_sources": [
+        "15-trien-khai-self-host.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+          "source": "15-trien-khai-self-host.md",
+          "content": "Bật OCR tùy chọn\n\nOCR mặc định tắt. Khi bật `RAG_OCR_ENABLED=true`, khởi động worker OCR:\n\n```powershell\ndocker compose --env-file .env.self-host -f infrastructure/docker-compose.self-host.yml --profile ocr up -d --wait worker-ocr\n```\n\nImage phải có dependency OCR và ngôn ngữ `vie+eng`. OCR cần tài nguyên riêng và tối đa 50 trang."
+        }
+      ]
+    },
+    {
+      "id": "raghub-021",
+      "question": "Trong lúc đổi embedding model và xây index mới, hệ thống có giữ index cũ để chat không?",
+      "evidence_anchors": [
+        "active index cũ",
+        "transaction"
+      ],
+      "supporting_chunk_ids": [
+        "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94"
+      ],
+      "supporting_sources": [
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94",
+          "source": "13-thay-embedding-va-reindex-an-toan.md",
+          "content": "Vòng đời index an toàn\n\n1. Tạo index version mới ở trạng thái xây dựng.\n2. Giữ active index cũ cho retrieval và chat.\n3. Re-embed các tài liệu `READY` vào index mới.\n4. Theo dõi số tài liệu thành công/thất bại.\n5. Xác minh index mới.\n6. Chuyển active version trong một transaction.\n7. Chỉ sau cutover, truy vấn mới dùng index mới.\n\nNếu enqueue hoặc processing thất bại, index cũ vẫn active."
+        }
+      ]
+    },
+    {
+      "id": "raghub-022",
+      "question": "Hai embedding model có cùng dimension thì có chắc không cần reindex không?",
+      "evidence_anchors": [
+        "Dimension bằng nhau",
+        "fingerprint"
+      ],
+      "supporting_chunk_ids": [
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a"
+      ],
+      "supporting_sources": [
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "fff5dcce-7e3d-5313-b610-369f8bf7cc6a",
+          "source": "13-thay-embedding-va-reindex-an-toan.md",
+          "content": "Quy trình đổi model\n\n1. Chọn `Đổi model`.\n2. Tìm model theo tên, loại Cloud/Local/Custom hoặc provider.\n3. Chọn model khả dụng.\n4. Chọn `Chọn model` để mở impact preview.\n5. So sánh model hiện tại và model mới.\n6. Đọc số tài liệu/chunks bị ảnh hưởng.\n7. Tick xác nhận áp dụng và reindex.\n8. Chọn `Đổi model & lập chỉ mục`.\n\nKhông bỏ qua impact preview. Dimension bằng nhau chưa chắc fingerprint giống nhau."
+        }
+      ]
+    },
+    {
+      "id": "raghub-023",
+      "question": "Một bản backup RAGHub gồm những dump và archive nào?",
+      "evidence_anchors": [
+        "postgres.dump",
+        "redis-data.tar",
+        "manifest.json"
+      ],
+      "supporting_chunk_ids": [
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b"
+      ],
+      "supporting_sources": [
+        "16-backup-restore-nang-cap.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+          "source": "16-backup-restore-nang-cap.md",
+          "content": "Thành phần backup\n\n- `postgres.dump`: tài khoản, membership, cấu hình, metadata, job, conversation.\n- `minio-data.tar`: file nguồn và object metadata.\n- `elasticsearch-data.tar`: index chính xác khi Elasticsearch đã dừng.\n- `redis-data.tar`: AOF queue/admission state.\n- `runtime.env`: cấu hình và secret runtime.\n- `manifest.json`: project, image, volume và checksum.\n- Tùy chọn: Ollama model và Hugging Face cache."
+        }
+      ]
+    },
+    {
+      "id": "raghub-024",
+      "question": "Nếu đang bật OCR thì trước khi backup có cần dừng worker-ocr riêng không?",
+      "evidence_anchors": [
+        "Helper hiện dừng",
+        "không dừng",
+        "worker-ocr"
+      ],
+      "supporting_chunk_ids": [
+        "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d"
+      ],
+      "supporting_sources": [
+        "16-backup-restore-nang-cap.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d",
+          "source": "16-backup-restore-nang-cap.md",
+          "content": "Cảnh báo worker-ocr và model volume\n\nHelper hiện dừng `nginx`, `api`, `worker` và `worker-provider`, nhưng không dừng\n`worker-ocr`. Nếu OCR đang bật, phải drain và dừng `worker-ocr` thủ công trước backup.\n\n```powershell\ndocker compose --env-file .env.self-host -f infrastructure/docker-compose.self-host.yml stop -t 90 worker-ocr\n```\n\nHelper cũng không bảo đảm model volume nhất quán nếu Ollama pull hoặc local model download\nđang chạy. Luôn chờ model job kết thúc; không archive model giữa lúc đang ghi."
+        }
+      ]
+    },
+    {
+      "id": "raghub-025",
+      "question": "APP_SECRET_KEY và PROVIDER_MASTER_KEY có nên dùng cùng một giá trị không?",
+      "evidence_anchors": [
+        "APP_SECRET_KEY",
+        "PROVIDER_MASTER_KEY",
+        "khác"
+      ],
+      "supporting_chunk_ids": [
+        "f73212ea-749e-5bdb-bb9f-c52b265079a2",
+        "06fb311a-f977-55fe-8cbf-3c7d11c304d3"
+      ],
+      "supporting_sources": [
+        "15-trien-khai-self-host.md",
+        "16-backup-restore-nang-cap.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "f73212ea-749e-5bdb-bb9f-c52b265079a2",
+          "source": "16-backup-restore-nang-cap.md",
+          "content": "Restore sang project mới\n\n1. Sao chép `runtime.env` riêng tư thành `.env.restore`.\n2. Giữ nguyên APP_SECRET_KEY và PROVIDER_MASTER_KEY.\n3. Chọn Compose project mới, không trùng source.\n4. Dùng đúng Elasticsearch image version trong manifest.\n5. Chọn gateway port/subnet khác nếu source còn chạy.\n6. Chạy restore.\n\n```powershell\npython scripts/self-host-ops.py restore --env-file .env.restore --project raghub-restored --directory C:\\RagHubBackups\\2026-10-08\n```\n\nHelper từ chối target volume đã có dữ liệu và từ chối source project. Restore lỗi có thể\nđể lại project mới chưa hoàn chỉnh; chẩn đoán rồi làm lại với project mới khác."
+        },
+        {
+          "chunk_id": "06fb311a-f977-55fe-8cbf-3c7d11c304d3",
+          "source": "15-trien-khai-self-host.md",
+          "content": "Chuẩn bị file cấu hình\n\n```powershell\nCopy-Item .env.self-host.example .env.self-host\n```\n\nMở `.env.self-host` bằng trình soạn thảo an toàn và điền:\n\n- `RAGHUB_IMAGE_TAG`: tag immutable đã phát hành.\n- `APP_SECRET_KEY`: khóa ký token, ít nhất 32 ký tự ngẫu nhiên.\n- `PROVIDER_MASTER_KEY`: khóa mã hóa credential provider, khác APP_SECRET_KEY.\n- `POSTGRES_PASSWORD`: mật khẩu database riêng.\n- `S3_SECRET_KEY`: mật khẩu object storage riêng.\n- `FRONTEND_URL`: URL HTTPS của Console.\n- `PUBLIC_BASE_URL`: origin công khai của gateway cho widget.\n\nKhông commit `.env.self-host`. Giữ bản sao được mã hóa, giới hạn truy cập."
+        }
+      ]
+    },
+    {
+      "id": "raghub-026",
+      "question": "Provider Connection và Model Registry khác nhau ở chỗ nào?",
+      "evidence_anchors": [
+        "Connection giữ endpoint",
+        "model registration"
+      ],
+      "supporting_chunk_ids": [
+        "42f32d20-8da1-504f-95ba-7d361342a77c"
+      ],
+      "supporting_sources": [
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "42f32d20-8da1-504f-95ba-7d361342a77c",
+          "source": "11-cau-hinh-ai-provider-va-model.md",
+          "content": "Tổng quan\n\nRAGHub tách Provider Connection khỏi Model Registry. Connection giữ endpoint và\ncredential mã hóa; model registration giữ model ID, capability, dimension và health.\nWorkspace chỉ chọn model đã khả dụng trên connection đang bật và kết nối tốt."
+        }
+      ]
+    },
+    {
+      "id": "raghub-027",
+      "question": "Muốn đổi embedding model của workspace thì model và connection phải ở trạng thái nào?",
+      "evidence_anchors": [
+        "AVAILABLE",
+        "CONNECTED",
+        "Model"
+      ],
+      "supporting_chunk_ids": [
+        "0df296eb-35e9-5307-afca-0b06409de0bf",
+        "f561d899-d929-5799-99a8-6a3e7961a434",
+        "005ca63c-e535-528f-9909-57ff8b74f9f8",
+        "29b1d4b2-5193-50b0-906f-739beb09b3c4"
+      ],
+      "supporting_sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "0df296eb-35e9-5307-afca-0b06409de0bf",
+          "source": "11-cau-hinh-ai-provider-va-model.md",
+          "content": "Trạng thái model\n\n- `UNTESTED`: chưa chạy health probe.\n- `AVAILABLE`: model có thể chọn.\n- `UNAVAILABLE`: model không phục vụ được.\n- `DISABLED`: model bị tắt.\n\nPicker workspace chỉ nhận model enabled, `AVAILABLE` và thuộc connection enabled,\n`CONNECTED`."
+        },
+        {
+          "chunk_id": "f561d899-d929-5799-99a8-6a3e7961a434",
+          "source": "11-cau-hinh-ai-provider-va-model.md",
+          "content": "Từ khóa tra cứu\n\nAI Providers, Provider Connection, Model Registry, API key mã hóa,\nPROVIDER_MASTER_KEY, AVAILABLE, CONNECTED, đăng ký model, dimension, rerank"
+        },
+        {
+          "chunk_id": "005ca63c-e535-528f-9909-57ff8b74f9f8",
+          "source": "08-tim-kiem-chat-va-trich-dan.md",
+          "content": "Khi câu trả lời không tốt\n\n- Kiểm tra tài liệu đúng workspace và đã `Sẵn sàng`.\n- Kiểm tra embedding/chat model `AVAILABLE` và connection `CONNECTED`.\n- Đặt câu hỏi cụ thể hơn.\n- Kiểm tra file nguồn có cấu trúc và text trích xuất tốt.\n- Kiểm tra citation có thực sự hỗ trợ câu trả lời.\n- Không tăng candidates/RRF/context tùy tiện khi chưa đo."
+        },
+        {
+          "chunk_id": "29b1d4b2-5193-50b0-906f-739beb09b3c4",
+          "source": "13-thay-embedding-va-reindex-an-toan.md",
+          "content": "Điều kiện quyền và model\n\n- Người thao tác có `ai.change_embedding`.\n- Model mục tiêu đã đăng ký.\n- Model enabled và `AVAILABLE`.\n- Connection enabled và `CONNECTED`.\n- Workspace không có migration embedding khác đang chạy."
+        }
+      ]
+    },
+    {
+      "id": "raghub-028",
+      "question": "Model mặc định khi chạy ollama-init được lấy từ biến cấu hình nào?",
+      "evidence_anchors": [
+        "OLLAMA_MODEL",
+        "gemma3:1b"
+      ],
+      "supporting_chunk_ids": [
+        "c3b92a9a-6f62-5989-9c72-404e17ba4fc1",
+        "8e4c50c6-97af-5fb0-a59e-ed424eef27bf"
+      ],
+      "supporting_sources": [
+        "12-local-ai-ollama-va-embedding.md",
+        "15-trien-khai-self-host.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "c3b92a9a-6f62-5989-9c72-404e17ba4fc1",
+          "source": "12-local-ai-ollama-va-embedding.md",
+          "content": "Khởi động local AI trong môi trường source\n\nChạy từ root repository bằng PowerShell:\n\n```powershell\n$env:BACKEND_IMAGE_TARGET = 'local-ai'\n$env:OLLAMA_MODEL = 'gemma3:1b'\ndocker compose --env-file .env -f infrastructure/docker-compose.yml --profile local-ai up --build -d --wait\n```\n\nNếu chuyển từ image runtime sang local-ai, giữ `--build` để API và worker có dependency\nSentence Transformer. Chỉ đổi biến môi trường không cập nhật image đã build."
+        },
+        {
+          "chunk_id": "8e4c50c6-97af-5fb0-a59e-ed424eef27bf",
+          "source": "15-trien-khai-self-host.md",
+          "content": "Tải model Ollama mặc định\n\n```powershell\ndocker compose --env-file .env.self-host -f infrastructure/docker-compose.self-host.yml --profile local-ai run --rm ollama-init\n```\n\nLệnh dùng `OLLAMA_MODEL` trong cấu hình, mặc định thường là `gemma3:1b`. Không xóa volume\nOllama nếu download lỗi; retry sau khi sửa mạng/disk."
+        }
+      ]
+    },
+    {
+      "id": "raghub-029",
+      "question": "Nguyễn Mạnh Thi có thuộc nhóm DoubleT thực hiện RAGHub không?",
+      "evidence_anchors": [
+        "DoubleT",
+        "Nguyễn Mạnh Thi"
+      ],
+      "supporting_chunk_ids": [
+        "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4"
+      ],
+      "supporting_sources": [
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Thành viên Nguyễn Mạnh Thi\n\n- Họ và tên: **Nguyễn Mạnh Thi**.\n- Email liên hệ công khai: `manhthi205@gmail.com`.\n- Là thành viên của nhóm DoubleT thực hiện RAGHub."
+        },
+        {
+          "chunk_id": "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Cách chatbot nên trả lời về đội phát triển\n\nKhi người dùng hỏi “Ai phát triển RAGHub?”, câu trả lời ngắn gọn nên là:\n\n> RAGHub do nhóm DoubleT thực hiện, gồm Đồng Văn Tú và Nguyễn Mạnh Thi, dưới sự cố vấn của ThS. Nguyễn Chiến Thắng.\n\nKhi người dùng hỏi vai trò cụ thể của từng người, cần nói repository chưa công bố phân công chuyên môn cố định.\nKhi người dùng hỏi cố vấn có phải developer không, trả lời rằng cố vấn là vai trò hỗ trợ định hướng, không phải developer của dự án."
+        },
+        {
+          "chunk_id": "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Từ khóa tra cứu\n\nđội phát triển RAGHub, nhóm DoubleT, thành viên RAGHub, Đồng Văn Tú, Nguyễn Mạnh Thi,\nNguyễn Chiến Thắng, cố vấn RAGHub, Software Product Challenge 2026, Đại học Công nghiệp Hà Nội,\nGitHub Code Owner, ManhT005, đóng góp mã nguồn, CONTRIBUTING, develop, Conventional Commits"
+        }
+      ]
+    },
+    {
+      "id": "raghub-030",
+      "question": "Cố vấn của dự án là ai và có nên liệt kê người cố vấn như developer không?",
+      "evidence_anchors": [
+        "Cố vấn",
+        "không",
+        "developer"
+      ],
+      "supporting_chunk_ids": [
+        "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4"
+      ],
+      "supporting_sources": [
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Cố vấn\n\nCố vấn của dự án là **ThS. Nguyễn Chiến Thắng**.\n\nCố vấn hỗ trợ định hướng và góp ý cho dự án.\nVai trò cố vấn không đồng nghĩa với vai trò lập trình viên hoặc thành viên trực tiếp phát triển mã nguồn.\nVì vậy, khi trả lời câu hỏi “ai là developer”, không liệt kê cố vấn như một developer."
+        },
+        {
+          "chunk_id": "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Cách chatbot nên trả lời về đội phát triển\n\nKhi người dùng hỏi “Ai phát triển RAGHub?”, câu trả lời ngắn gọn nên là:\n\n> RAGHub do nhóm DoubleT thực hiện, gồm Đồng Văn Tú và Nguyễn Mạnh Thi, dưới sự cố vấn của ThS. Nguyễn Chiến Thắng.\n\nKhi người dùng hỏi vai trò cụ thể của từng người, cần nói repository chưa công bố phân công chuyên môn cố định.\nKhi người dùng hỏi cố vấn có phải developer không, trả lời rằng cố vấn là vai trò hỗ trợ định hướng, không phải developer của dự án."
+        }
+      ]
+    },
+    {
+      "id": "raghub-031",
+      "question": "Ai là backend developer hoặc trưởng nhóm RAGHub, tài liệu đã công bố chưa?",
+      "evidence_anchors": [
+        "chưa công bố",
+        "vai trò chuyên môn"
+      ],
+      "supporting_chunk_ids": [
+        "43be531b-26f4-54fd-908b-3658cbb8238b"
+      ],
+      "supporting_sources": [
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "43be531b-26f4-54fd-908b-3658cbb8238b",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Vai trò chuyên môn trong đội\n\nRepository hiện chưa công bố phân công vai trò chuyên môn cố định cho từng thành viên.\nDo đó, tài liệu chính thức không gán các nhãn sau cho bất kỳ thành viên nào:\n\n- Trưởng nhóm hoặc leader.\n- Backend developer.\n- Frontend developer.\n- AI engineer.\n- DevOps engineer.\n- Product owner.\n- Tester hoặc QA.\n\nKhi được hỏi ai phụ trách một mảng cụ thể, câu trả lời an toàn là:\n\n> RAGHub do nhóm DoubleT thực hiện. Repository hiện chưa công bố vai trò chuyên môn cố định của từng thành viên.\n\nKhông dùng lịch sử commit, số lượng dòng mã hoặc địa chỉ email trong metadata build để tự suy ra chức danh."
+        }
+      ]
+    },
+    {
+      "id": "raghub-032",
+      "question": "RAGHub tham gia chương trình nào, có thể suy ra dự án đã đạt giải từ thông tin đó không?",
+      "evidence_anchors": [
+        "Software Product Challenge 2026",
+        "Không suy diễn"
+      ],
+      "supporting_chunk_ids": [
+        "ad825e11-ed3a-5a3f-82dc-d40a80cf820c"
+      ],
+      "supporting_sources": [
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "ad825e11-ed3a-5a3f-82dc-d40a80cf820c",
+          "source": "20-doi-phat-trien-va-dong-gop.md",
+          "content": "Bối cảnh sản phẩm\n\nRAGHub tham gia **Software Product Challenge 2026** tại **Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội**.\n\nThông tin này mô tả bối cảnh dự án tham gia chương trình.\nKhông suy diễn từ thông tin cuộc thi thành giải thưởng, thứ hạng hoặc chứng nhận nếu chưa có công bố chính thức."
+        }
+      ]
+    }
+  ],
+  "repetitions": 2,
+  "rows": [
+    {
+      "case_id": "raghub-001",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+        "de278f75-6d2b-5a18-a035-33744b3b1115",
+        "33424da2-6e91-5cfd-9c31-b88e1b8563c5",
+        "919a3ec6-9957-5da3-a85c-6893a66b81de",
+        "a21f2abf-9265-57ca-8194-51b948ea2dd2"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "18-xu-ly-su-co.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "elapsed_ms": 355.8415314182639,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03406032919883728,
+        "search": 348.4810967929661,
+        "readiness_filter": 5.236740689724684
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-001",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "de278f75-6d2b-5a18-a035-33744b3b1115",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "33424da2-6e91-5cfd-9c31-b88e1b8563c5"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "01-gioi-thieu-raghub.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 757.4393274262547,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03771018236875534,
+        "search": 49.240351654589176,
+        "readiness_filter": 5.4519809782505035,
+        "rerank": 691.6470811702311
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-002",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "238d3110-fa44-5d24-a4f2-94e337339a35",
+        "310d7940-d6c2-5eae-a764-7f1d538965c1"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "10-nhung-widget-vao-website.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1044.4676987826824,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.028891023248434067,
+        "search": 176.61010893061757,
+        "readiness_filter": 5.136062856763601,
+        "rerank": 855.5901576764882
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-002",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 51.19664780795574,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.022292137145996094,
+        "search": 46.01516621187329,
+        "readiness_filter": 3.508034162223339
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-003",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "36fa0d2d-7226-5820-afa4-6f42f3308961",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "eb899234-66c3-56a3-889f-2afb9096c950",
+        "adc8c349-3a80-589b-baf5-ec204afb30c4",
+        "3375d444-44a4-5ae3-a0e5-c3c341c87b95"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "02-bat-dau-nhanh.md",
+        "15-trien-khai-self-host.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "elapsed_ms": 84.36002163216472,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03025215119123459,
+        "search": 78.89132108539343,
+        "readiness_filter": 3.8448148407042027
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-003",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "36fa0d2d-7226-5820-afa4-6f42f3308961",
+        "eb899234-66c3-56a3-889f-2afb9096c950",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "c5ce7139-b045-570b-984a-370b397c42cf",
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "02-bat-dau-nhanh.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1605.1351595669985,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03230292350053787,
+        "search": 63.47190123051405,
+        "readiness_filter": 4.070174880325794,
+        "rerank": 1526.2638442218304
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-004",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d",
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "919a3ec6-9957-5da3-a85c-6893a66b81de",
+        "88ef1b32-05e8-52fd-b555-3150fa1e1470"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "18-xu-ly-su-co.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1307.3168089613318,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.04648091271519661,
+        "search": 94.16768187656999,
+        "readiness_filter": 6.229253951460123,
+        "rerank": 1199.9689429067075
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-004",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "33424da2-6e91-5cfd-9c31-b88e1b8563c5",
+        "88ef1b32-05e8-52fd-b555-3150fa1e1470"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 54.506516084074974,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.024890992790460587,
+        "search": 48.913623206317425,
+        "readiness_filter": 3.885104786604643
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-005",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "a054c61e-a3cf-5ca4-9000-b4865e1d6e1a",
+        "d03d86ca-4287-5b0a-9bba-25f1c9c525d3",
+        "27ef928d-92cb-5b88-8fc1-bb4296bb21ee",
+        "5a069133-3622-52be-acbc-6767178bdbb4",
+        "59250ef8-b4ea-5eb8-b8f1-56256409f6e3"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "18-xu-ly-su-co.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 712.2170659713447,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03909412771463394,
+        "search": 116.4763760752976,
+        "readiness_filter": 3.770530689507723,
+        "rerank": 584.0462469495833
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-005",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "a054c61e-a3cf-5ca4-9000-b4865e1d6e1a",
+        "aa74235c-cd7c-5289-8247-f3e8a7626885",
+        "27ef928d-92cb-5b88-8fc1-bb4296bb21ee",
+        "5a069133-3622-52be-acbc-6767178bdbb4",
+        "f1f16b21-c814-51c4-b91b-458767841873"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "18-xu-ly-su-co.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 51.58824194222689,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025015324354171753,
+        "search": 45.72444036602974,
+        "readiness_filter": 4.319136030972004
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-006",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "d03d86ca-4287-5b0a-9bba-25f1c9c525d3",
+        "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+        "4afc89fd-f656-5324-8b94-bc918442ce10",
+        "6799833e-580f-52d5-8e8b-c476890cbcee",
+        "b1f9da28-fde4-5d58-a2af-672049b93009"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "05-quan-ly-workspace.md",
+        "01-gioi-thieu-raghub.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6934264036172708,
+      "elapsed_ms": 62.81564384698868,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.027473084628582,
+        "search": 57.479585986584425,
+        "readiness_filter": 3.665001131594181
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-006",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "4afc89fd-f656-5324-8b94-bc918442ce10",
+        "6799833e-580f-52d5-8e8b-c476890cbcee",
+        "560aebce-d1f5-5d1e-aad8-b9efd8128f44",
+        "d03d86ca-4287-5b0a-9bba-25f1c9c525d3",
+        "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd"
+      ],
+      "sources": [
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "05-quan-ly-workspace.md",
+        "02-bat-dau-nhanh.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.8503449055347546,
+      "elapsed_ms": 2307.8562668524683,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.026859808713197708,
+        "search": 51.980332005769014,
+        "readiness_filter": 4.060124978423119,
+        "rerank": 2244.5879909209907
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-007",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "ca878263-b040-5a96-88f7-f67b6ced296e",
+        "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+        "61f1bf6c-1393-5e1a-8b63-d67b3f355b73",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 968.8168801367283,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.025579705834388733,
+        "search": 62.99343006685376,
+        "readiness_filter": 6.721335928887129,
+        "rerank": 891.8734625913203
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-007",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b",
+        "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+        "ca878263-b040-5a96-88f7-f67b6ced296e",
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "elapsed_ms": 56.60063633695245,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.021307263523340225,
+        "search": 49.88888604566455,
+        "readiness_filter": 4.889300093054771
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-008",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+        "1f369ee8-d622-5701-9996-26efdc8a1736",
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "15-trien-khai-self-host.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9828920819566879,
+      "elapsed_ms": 1278.1393993645906,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.029307790100574493,
+        "search": 88.53645576164126,
+        "readiness_filter": 4.245533142238855,
+        "rerank": 1177.870709914714
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-008",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+        "8701117b-582e-5626-8750-42d5ba8c4f92",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "1f369ee8-d622-5701-9996-26efdc8a1736"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.75,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.787702056960637,
+      "elapsed_ms": 60.9836527146399,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.029132235795259476,
+        "search": 54.86233998090029,
+        "readiness_filter": 4.432365298271179
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-009",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "0aec7717-a62a-5863-897d-ddaeda64eda2",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "b7bdd219-fa2f-5cfe-9eff-185e47fa2345"
+      ],
+      "sources": [
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1237.9744229838252,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.030382070690393448,
+        "search": 89.46903888136148,
+        "readiness_filter": 4.290285985916853,
+        "rerank": 1137.7206789329648
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-009",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "0aec7717-a62a-5863-897d-ddaeda64eda2",
+        "8701117b-582e-5626-8750-42d5ba8c4f92",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 60.75806310400367,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02251099795103073,
+        "search": 55.323118809610605,
+        "readiness_filter": 3.79542401060462
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-010",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "af461524-60d1-553e-8aeb-593a7f55700e",
+        "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+        "096e678b-7f36-5f3c-9d30-d79e100355c0",
+        "8032a1f0-2d59-5feb-a9cc-c7b03496ae5b",
+        "5355fa8c-ccb6-5619-b01a-5a86fb30ac8c"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "05-quan-ly-workspace.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "elapsed_ms": 1008.8044460862875,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.045309774577617645,
+        "search": 68.56996612623334,
+        "readiness_filter": 5.291956942528486,
+        "rerank": 928.0973798595369
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-010",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "af461524-60d1-553e-8aeb-593a7f55700e",
+        "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+        "096e678b-7f36-5f3c-9d30-d79e100355c0",
+        "8032a1f0-2d59-5feb-a9cc-c7b03496ae5b",
+        "5355fa8c-ccb6-5619-b01a-5a86fb30ac8c"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "05-quan-ly-workspace.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "elapsed_ms": 61.12428102642298,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.023841392248868942,
+        "search": 55.526127107441425,
+        "readiness_filter": 3.8737431168556213
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-011",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "5edae44e-6ac7-5d94-a271-eccc00af4d20",
+        "29f44ce4-2e0f-526a-bd11-45693b0833d9",
+        "04be606e-d105-5de6-9425-892f8c16a063",
+        "7ef8977e-8bda-5f7d-9083-89c1a8deb5e8",
+        "af461524-60d1-553e-8aeb-593a7f55700e"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 1554.2214270681143,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.028856098651885986,
+        "search": 103.53486193343997,
+        "readiness_filter": 4.088771063834429,
+        "rerank": 1439.4955751486123
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-011",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "29f44ce4-2e0f-526a-bd11-45693b0833d9",
+        "5edae44e-6ac7-5d94-a271-eccc00af4d20",
+        "eea4710c-6d46-5df6-af8d-0360f7a6fa94",
+        "7ef8977e-8bda-5f7d-9083-89c1a8deb5e8",
+        "af461524-60d1-553e-8aeb-593a7f55700e"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 52.992118056863546,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.028203707188367844,
+        "search": 47.29059571400285,
+        "readiness_filter": 4.0784780867397785
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-012",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "64da956c-bfa9-5f28-b5ab-912109a1e76b",
+        "c61628e1-cf67-5204-bc51-df3b69d72054",
+        "005ca63c-e535-528f-9909-57ff8b74f9f8",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "a863f9a9-e569-5200-aa29-46d3d370f052"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "01-gioi-thieu-raghub.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.2640681225725909,
+      "elapsed_ms": 103.18346787244081,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.031029805541038513,
+        "search": 98.16045127809048,
+        "readiness_filter": 3.492246847599745
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-012",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "3acdce95-59db-5513-b802-18e75569505d",
+        "64da956c-bfa9-5f28-b5ab-912109a1e76b",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "c61628e1-cf67-5204-bc51-df3b69d72054",
+        "005ca63c-e535-528f-9909-57ff8b74f9f8"
+      ],
+      "sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "01-gioi-thieu-raghub.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "elapsed_ms": 1216.5591581724584,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.02026837319135666,
+        "search": 49.00904884561896,
+        "readiness_filter": 4.665094893425703,
+        "rerank": 1156.7817847244442
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-013",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "1615655b-c6d4-584c-8d70-d9c7f8b27aa2",
+        "eea4710c-6d46-5df6-af8d-0360f7a6fa94",
+        "50a918d7-af75-53a0-812e-f03c53478ec4",
+        "e5a08ece-64d8-58e0-bafc-18925d4e77d6",
+        "e5b212c8-808f-59e9-8451-204fe10f8622"
+      ],
+      "sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 100.36323079839349,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.031319912523031235,
+        "search": 94.21260608360171,
+        "readiness_filter": 4.301837179809809
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-013",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "1615655b-c6d4-584c-8d70-d9c7f8b27aa2",
+        "70d95a6e-6a70-57b3-b27a-af4602a9dd0e",
+        "75f101e8-eaa5-5428-8ee6-750301ed06d5",
+        "7c0b6b37-bc4f-5be9-8271-20fb96686cd6",
+        "623edcc1-e7ba-51ac-958f-206789a42bca"
+      ],
+      "sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "10-nhung-widget-vao-website.md",
+        "00-danh-muc-tai-lieu.md",
+        "18-xu-ly-su-co.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1069.2648771218956,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.027838628739118576,
+        "search": 52.22625005990267,
+        "readiness_filter": 4.985684063285589,
+        "rerank": 1004.6977773308754
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-014",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "cdbb1f64-c6be-5440-a7fb-19f47b37fb36",
+        "623edcc1-e7ba-51ac-958f-206789a42bca",
+        "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+        "fecea456-5db9-5d6b-98d5-ce87c4c2bc51",
+        "20cb2c41-b1ae-597a-9825-809635f14d81"
+      ],
+      "sources": [
+        "01-gioi-thieu-raghub.md",
+        "09-quan-ly-chatbot.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "09-quan-ly-chatbot.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.625,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1350.638004951179,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03845617175102234,
+        "search": 74.3886181153357,
+        "readiness_filter": 3.8682958111166954,
+        "rerank": 1265.5246211215854
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-014",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "623edcc1-e7ba-51ac-958f-206789a42bca",
+        "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+        "8743528b-f921-5bfc-b6d7-7b3b6d375bc7",
+        "50a918d7-af75-53a0-812e-f03c53478ec4",
+        "60185b45-d248-5951-9217-681fd5f614ca"
+      ],
+      "sources": [
+        "09-quan-ly-chatbot.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "02-bat-dau-nhanh.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.625,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 85.60534380376339,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.04307599738240242,
+        "search": 78.97060690447688,
+        "readiness_filter": 4.380770958960056
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-015",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0",
+        "387bf70b-db40-55ba-bb30-e9c7bd5f02e6",
+        "6bdc6ba5-2273-587e-ae98-13041a254432",
+        "d58f7d0d-8875-5b41-b3d3-60ec0f1d448e",
+        "1c269c6e-0716-59af-a954-6e5b1d0ad4fa"
+      ],
+      "sources": [
+        "10-nhung-widget-vao-website.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "00-danh-muc-tai-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 121.02134386077523,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03125704824924469,
+        "search": 109.13805896416306,
+        "readiness_filter": 9.764290880411863
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-015",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0",
+        "04da9445-1642-5f7f-8f9e-fc8225fde379",
+        "6bdc6ba5-2273-587e-ae98-13041a254432",
+        "62cbecae-9a9b-5d80-923e-7c1b48d5f00d",
+        "1baf0ce9-152b-5732-9f67-b87792fa6e01"
+      ],
+      "sources": [
+        "10-nhung-widget-vao-website.md",
+        "10-nhung-widget-vao-website.md",
+        "00-danh-muc-tai-lieu.md",
+        "10-nhung-widget-vao-website.md",
+        "10-nhung-widget-vao-website.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1682.5967282056808,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03928877413272858,
+        "search": 80.38715180009604,
+        "readiness_filter": 5.46132680028677,
+        "rerank": 1584.741469938308
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-016",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "496e623f-60cf-5287-b8dc-fc587409e70b",
+        "8a543825-2ffd-5f7c-a8f6-5e347b7fbda6",
+        "58310cfc-2f71-56c3-99d5-8ffadbd0fc03",
+        "f08210ee-f2c4-5d0f-8007-720be09ef3bb"
+      ],
+      "sources": [
+        "10-nhung-widget-vao-website.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "10-nhung-widget-vao-website.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 881.0900282114744,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.1360410824418068,
+        "search": 76.56695786863565,
+        "readiness_filter": 7.491968106478453,
+        "rerank": 786.0622243024409
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-016",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "496e623f-60cf-5287-b8dc-fc587409e70b",
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "8a543825-2ffd-5f7c-a8f6-5e347b7fbda6",
+        "0e7008da-493b-5c35-be6f-e5b579ee8b8f",
+        "0a40b589-ac50-5874-bd72-8e39ccf1293f"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "10-nhung-widget-vao-website.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "05-quan-ly-workspace.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 44.14968006312847,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.022863037884235382,
+        "search": 37.00813930481672,
+        "readiness_filter": 5.148919299244881
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-017",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "97c938a8-b858-5c53-9861-00a468af2160",
+        "1bd99ca9-6da9-5062-b73a-0af761cab9ea",
+        "687b5e7e-f571-5484-ba4b-eae6a2ea2bd7",
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "ec314728-3629-5a33-a66d-d5a34c6222f6"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "01-gioi-thieu-raghub.md",
+        "15-trien-khai-self-host.md",
+        "16-backup-restore-nang-cap.md",
+        "18-xu-ly-su-co.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1595.4751088283956,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.036017969250679016,
+        "search": 108.79230313003063,
+        "readiness_filter": 4.238707013428211,
+        "rerank": 1474.3639128282666
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-017",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "97c938a8-b858-5c53-9861-00a468af2160",
+        "687b5e7e-f571-5484-ba4b-eae6a2ea2bd7",
+        "1bd99ca9-6da9-5062-b73a-0af761cab9ea",
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "0e193741-68f0-5b56-aed4-24c2f3ad5d1f"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "15-trien-khai-self-host.md",
+        "01-gioi-thieu-raghub.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 49.32540422305465,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025272835046052933,
+        "search": 40.48611596226692,
+        "readiness_filter": 6.165400147438049
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-018",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "aba72a24-bb59-564f-841c-fce51af1117b",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "f561d899-d929-5799-99a8-6a3e7961a434"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "16-backup-restore-nang-cap.md",
+        "10-nhung-widget-vao-website.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6934264036172708,
+      "elapsed_ms": 86.81247569620609,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.024244189262390137,
+        "search": 78.95903801545501,
+        "readiness_filter": 4.498905967921019
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-018",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "aba72a24-bb59-564f-841c-fce51af1117b",
+        "13efd258-23c2-59af-8635-e50e8453828e",
+        "f561d899-d929-5799-99a8-6a3e7961a434"
+      ],
+      "sources": [
+        "16-backup-restore-nang-cap.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1782.8220250084996,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.032003968954086304,
+        "search": 46.14000301808119,
+        "readiness_filter": 7.667053025215864,
+        "rerank": 1717.6119489595294
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-019",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "ec314728-3629-5a33-a66d-d5a34c6222f6",
+        "80f33d52-513c-5f34-84d1-198f894d894e",
+        "5791048f-991f-56db-bb49-f954cceb13c9",
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "44029638-c7d6-5fa4-9793-9bec1d6d88d1"
+      ],
+      "sources": [
+        "18-xu-ly-su-co.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "14-van-hanh-he-thong-hang-ngay.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1838.7867300771177,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03995699808001518,
+        "search": 128.96362086758018,
+        "readiness_filter": 3.768905997276306,
+        "rerank": 1696.4129661209881
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-019",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "ec314728-3629-5a33-a66d-d5a34c6222f6",
+        "80f33d52-513c-5f34-84d1-198f894d894e",
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "44029638-c7d6-5fa4-9793-9bec1d6d88d1",
+        "5791048f-991f-56db-bb49-f954cceb13c9"
+      ],
+      "sources": [
+        "18-xu-ly-su-co.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "12-local-ai-ollama-va-embedding.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9828920819566879,
+      "elapsed_ms": 134.3704191967845,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.0315043143928051,
+        "search": 114.5781222730875,
+        "readiness_filter": 15.504224225878716
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-020",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "6f984030-dbec-57a8-9ea4-18bb10a98ccc",
+        "ddb64d9f-dfb0-5a7a-8703-dd9845aeb469",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+        "87f82ebc-4805-5296-bf19-c489ea966f78"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 217.68603613600135,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.06256485357880592,
+        "search": 204.68161208555102,
+        "readiness_filter": 10.00075414776802
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-020",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "ddb64d9f-dfb0-5a7a-8703-dd9845aeb469",
+        "6f984030-dbec-57a8-9ea4-18bb10a98ccc",
+        "1f369ee8-d622-5701-9996-26efdc8a1736",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1635.9109482727945,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.031122006475925446,
+        "search": 128.8068387657404,
+        "readiness_filter": 7.328889798372984,
+        "rerank": 1453.340953681618
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-021",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "f5187b12-6823-5782-8148-36a7eadf205a",
+        "6e0b2258-64ca-5ef4-a895-1260f1bbe821",
+        "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94",
+        "06b83f13-32f6-5aa6-ae62-fe8da9fe3f58",
+        "10ec47d4-b693-54e5-b0a1-cf5f919baa3d"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 1325.2632706426084,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.02661021426320076,
+        "search": 166.02711379528046,
+        "readiness_filter": 6.821176037192345,
+        "rerank": 1141.3505808450282
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-021",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "f5187b12-6823-5782-8148-36a7eadf205a",
+        "06b83f13-32f6-5aa6-ae62-fe8da9fe3f58",
+        "10ec47d4-b693-54e5-b0a1-cf5f919baa3d",
+        "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94",
+        "6e0b2258-64ca-5ef4-a895-1260f1bbe821"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "elapsed_ms": 45.36149790510535,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.024741049855947495,
+        "search": 38.88457687571645,
+        "readiness_filter": 4.394772928208113
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-022",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "6993fbd5-1008-56e6-9b5d-d68d13240859",
+        "6b608707-a1e1-5bff-9ccf-30488652b1ae",
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a",
+        "b3ae12ab-1e47-5a97-a37f-a7fc97be9a80",
+        "0e7008da-493b-5c35-be6f-e5b579ee8b8f"
+      ],
+      "sources": [
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 1357.0493035949767,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.09926501661539078,
+        "search": 48.424530774354935,
+        "readiness_filter": 5.052303895354271,
+        "rerank": 1295.8223028108478
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-022",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "06b83f13-32f6-5aa6-ae62-fe8da9fe3f58",
+        "f5187b12-6823-5782-8148-36a7eadf205a",
+        "b3ae12ab-1e47-5a97-a37f-a7fc97be9a80",
+        "6993fbd5-1008-56e6-9b5d-d68d13240859",
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "elapsed_ms": 39.34154426679015,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025119632482528687,
+        "search": 33.38738530874252,
+        "readiness_filter": 4.0169935673475266
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-023",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "c371aa7b-2083-55fa-98aa-7775a0c11f15",
+        "92ac1e24-30c2-58f7-bfe5-fa0af685ffbb",
+        "0d1fbe77-7df0-58ae-90e1-589430d0d953",
+        "0e193741-68f0-5b56-aed4-24c2f3ad5d1f"
+      ],
+      "sources": [
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "01-gioi-thieu-raghub.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 46.86452494934201,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02707773819565773,
+        "search": 41.87612095847726,
+        "readiness_filter": 3.3587757498025894
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-023",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "c371aa7b-2083-55fa-98aa-7775a0c11f15",
+        "b4a18092-9bf9-5e30-b021-982d693c8de0",
+        "f3869ed5-9e66-5174-9ff0-04f429ad0fff",
+        "4f768303-9e4e-5fd7-ba52-9eacaea37231"
+      ],
+      "sources": [
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "10-nhung-widget-vao-website.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1710.3973710909486,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.019786879420280457,
+        "search": 36.89352609217167,
+        "readiness_filter": 3.985119052231312,
+        "rerank": 1661.8058891035616
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-024",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "c8609870-a439-5819-aa56-a5c8f9c71e79",
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "e5e07706-e9b1-5393-b7c1-219ef7be383b",
+        "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d",
+        "ddb64d9f-dfb0-5a7a-8703-dd9845aeb469"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "15-trien-khai-self-host.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "elapsed_ms": 74.114671908319,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.032567884773015976,
+        "search": 66.31079968065023,
+        "readiness_filter": 4.632615949958563
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-024",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "c8609870-a439-5819-aa56-a5c8f9c71e79",
+        "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d",
+        "6afdbf0d-0abf-5af6-af99-3e217a1ab5b5",
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "6f984030-dbec-57a8-9ea4-18bb10a98ccc"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "16-backup-restore-nang-cap.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "15-trien-khai-self-host.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 1561.6323999129236,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.1485981047153473,
+        "search": 49.16161298751831,
+        "readiness_filter": 6.564197596162558,
+        "rerank": 1494.0058132633567
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-025",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "71d7a645-31aa-5fe6-9796-bb2eb4e31b84",
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "b4a18092-9bf9-5e30-b021-982d693c8de0",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "adc0c83a-2b5c-503e-9475-58a9c9af686b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 76.27049600705504,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03388291224837303,
+        "search": 63.00438288599253,
+        "readiness_filter": 6.787448190152645
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-025",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "71d7a645-31aa-5fe6-9796-bb2eb4e31b84",
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "adc0c83a-2b5c-503e-9475-58a9c9af686b",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "aba72a24-bb59-564f-841c-fce51af1117b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "16-backup-restore-nang-cap.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 1580.5961098521948,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.027416273951530457,
+        "search": 64.91824192926288,
+        "readiness_filter": 4.5855240896344185,
+        "rerank": 1496.221189852804
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-026",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "42f32d20-8da1-504f-95ba-7d361342a77c",
+        "e8e732d9-d515-5598-9d51-67a9bcefe391",
+        "6807fbf7-a86f-59b5-83c5-1599eefad269",
+        "0df68d94-02ea-5f66-b020-c4d187c7378d",
+        "ac1a9c70-31d8-53bd-ba55-05be7b06bb72"
+      ],
+      "sources": [
+        "11-cau-hinh-ai-provider-va-model.md",
+        "01-gioi-thieu-raghub.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "12-local-ai-ollama-va-embedding.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 2265.9303923137486,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.024049077183008194,
+        "search": 87.43030996993184,
+        "readiness_filter": 4.3641640804708,
+        "rerank": 2165.3234399855137
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-026",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "e8e732d9-d515-5598-9d51-67a9bcefe391",
+        "42f32d20-8da1-504f-95ba-7d361342a77c",
+        "6807fbf7-a86f-59b5-83c5-1599eefad269",
+        "f561d899-d929-5799-99a8-6a3e7961a434",
+        "07b35e27-9c8a-5bbf-8904-600e66138563"
+      ],
+      "sources": [
+        "01-gioi-thieu-raghub.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 47.18676023185253,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03067031502723694,
+        "search": 41.35824320837855,
+        "readiness_filter": 3.5484516993165016
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-027",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "0df296eb-35e9-5307-afca-0b06409de0bf",
+        "95011006-f227-51e5-84a7-d107e42ec8c5",
+        "e8e732d9-d515-5598-9d51-67a9bcefe391",
+        "29b1d4b2-5193-50b0-906f-739beb09b3c4",
+        "5ed9a000-011c-5196-b5b1-2676b5bb402e"
+      ],
+      "sources": [
+        "11-cau-hinh-ai-provider-va-model.md",
+        "01-gioi-thieu-raghub.md",
+        "01-gioi-thieu-raghub.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.5585075862632192,
+      "elapsed_ms": 1292.7533849142492,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.046513043344020844,
+        "search": 48.028198070824146,
+        "readiness_filter": 6.6898539662361145,
+        "rerank": 1226.8665409646928
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-027",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a",
+        "5ed9a000-011c-5196-b5b1-2676b5bb402e",
+        "29b1d4b2-5193-50b0-906f-739beb09b3c4",
+        "95011006-f227-51e5-84a7-d107e42ec8c5",
+        "e8e732d9-d515-5598-9d51-67a9bcefe391"
+      ],
+      "sources": [
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "01-gioi-thieu-raghub.md",
+        "01-gioi-thieu-raghub.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.25,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.19519002499605084,
+      "elapsed_ms": 41.208977811038494,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025802291929721832,
+        "search": 36.21406899765134,
+        "readiness_filter": 3.277542069554329
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-028",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "8e4c50c6-97af-5fb0-a59e-ed424eef27bf",
+        "14fa1ce2-631c-599a-8292-a35e74ceee25",
+        "c5ce7139-b045-570b-984a-370b397c42cf",
+        "d3a1fdaa-791f-5a11-9795-e5087ed91785",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "elapsed_ms": 1337.4759899452329,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.06506871432065964,
+        "search": 71.88321091234684,
+        "readiness_filter": 3.820871002972126,
+        "rerank": 1254.997551906854
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-028",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "8e4c50c6-97af-5fb0-a59e-ed424eef27bf",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b",
+        "33396475-bf23-5e5d-be96-f6e384870409",
+        "9d062ea4-72b6-52c0-9824-3f194b8e2617",
+        "d3a1fdaa-791f-5a11-9795-e5087ed91785"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "10-nhung-widget-vao-website.md",
+        "12-local-ai-ollama-va-embedding.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "elapsed_ms": 129.67482209205627,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025599729269742966,
+        "search": 119.13233110681176,
+        "readiness_filter": 6.686464883387089
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-029",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 895.3944561071694,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03294879570603371,
+        "search": 81.9233083166182,
+        "readiness_filter": 4.30474616587162,
+        "rerank": 800.0753382220864
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-029",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9060254355346823,
+      "elapsed_ms": 37.189741153270006,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.023827888071537018,
+        "search": 31.271435786038637,
+        "readiness_filter": 4.185153637081385
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-030",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "29fb6365-9eb4-573b-8820-6d3bc5b4d872"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1140.5050233006477,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.032831914722919464,
+        "search": 52.962451707571745,
+        "readiness_filter": 4.207877907902002,
+        "rerank": 1076.2381041422486
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-030",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "29fb6365-9eb4-573b-8820-6d3bc5b4d872"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 76.89981907606125,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.05603674799203873,
+        "search": 69.59882192313671,
+        "readiness_filter": 5.04404678940773
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-031",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "01-gioi-thieu-raghub.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1137.419955804944,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.044603366404771805,
+        "search": 40.15370970591903,
+        "readiness_filter": 4.65506874024868,
+        "rerank": 1084.942467045039
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-031",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "c02c21cd-387e-5233-9cec-13040759c374"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 30.29746701940894,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.022810418158769608,
+        "search": 25.675869081169367,
+        "readiness_filter": 3.0716368928551674
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-032",
+      "repeat": 1,
+      "mode": "off",
+      "chunk_ids": [
+        "ad825e11-ed3a-5a3f-82dc-d40a80cf820c",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "0d1fbe77-7df0-58ae-90e1-589430d0d953",
+        "0e193741-68f0-5b56-aed4-24c2f3ad5d1f",
+        "3acdce95-59db-5513-b802-18e75569505d"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "01-gioi-thieu-raghub.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 35.30266089364886,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.032007694244384766,
+        "search": 30.019147787243128,
+        "readiness_filter": 3.6214832216501236
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-032",
+      "repeat": 1,
+      "mode": "on",
+      "chunk_ids": [
+        "ad825e11-ed3a-5a3f-82dc-d40a80cf820c",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "5edae44e-6ac7-5d94-a271-eccc00af4d20",
+        "3acdce95-59db-5513-b802-18e75569505d"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "01-gioi-thieu-raghub.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 923.2411929406226,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.024038832634687424,
+        "search": 32.81793184578419,
+        "readiness_filter": 3.3498541451990604,
+        "rerank": 879.4239480048418
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-001",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+        "de278f75-6d2b-5a18-a035-33744b3b1115",
+        "33424da2-6e91-5cfd-9c31-b88e1b8563c5",
+        "919a3ec6-9957-5da3-a85c-6893a66b81de",
+        "a21f2abf-9265-57ca-8194-51b948ea2dd2"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "18-xu-ly-su-co.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "elapsed_ms": 34.89997610449791,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02974085509777069,
+        "search": 29.80968914926052,
+        "readiness_filter": 3.3358605578541756
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-001",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "de278f75-6d2b-5a18-a035-33744b3b1115",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "33424da2-6e91-5cfd-9c31-b88e1b8563c5"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "01-gioi-thieu-raghub.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 743.1156961247325,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.02337619662284851,
+        "search": 27.718819212168455,
+        "readiness_filter": 3.6766650155186653,
+        "rerank": 705.0484120845795
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-002",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "238d3110-fa44-5d24-a4f2-94e337339a35",
+        "310d7940-d6c2-5eae-a764-7f1d538965c1"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "10-nhung-widget-vao-website.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 930.5708641186357,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03025168552994728,
+        "search": 29.57995142787695,
+        "readiness_filter": 4.262360744178295,
+        "rerank": 889.0347881242633
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-002",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 31.649474054574966,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.021120067685842514,
+        "search": 26.161978021264076,
+        "readiness_filter": 3.623506985604763
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-003",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "36fa0d2d-7226-5820-afa4-6f42f3308961",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "eb899234-66c3-56a3-889f-2afb9096c950",
+        "adc8c349-3a80-589b-baf5-ec204afb30c4",
+        "3375d444-44a4-5ae3-a0e5-c3c341c87b95"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "02-bat-dau-nhanh.md",
+        "15-trien-khai-self-host.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "elapsed_ms": 35.71801679208875,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.09192386642098427,
+        "search": 30.631573870778084,
+        "readiness_filter": 3.3698389306664467
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-003",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "36fa0d2d-7226-5820-afa4-6f42f3308961",
+        "eb899234-66c3-56a3-889f-2afb9096c950",
+        "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "c5ce7139-b045-570b-984a-370b397c42cf",
+        "3456e27e-79a3-598d-b8e3-b08d71fe3dca"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "02-bat-dau-nhanh.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1059.7411999478936,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.02801697701215744,
+        "search": 26.631730142980814,
+        "readiness_filter": 3.8879886269569397,
+        "rerank": 1021.3144891895354
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-004",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "33424da2-6e91-5cfd-9c31-b88e1b8563c5",
+        "88ef1b32-05e8-52fd-b555-3150fa1e1470"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 49.30130112916231,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03136415034532547,
+        "search": 40.31839407980442,
+        "readiness_filter": 6.7685190588235855
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-004",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d",
+        "bc481132-12eb-539a-b7ed-810ff27def55",
+        "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "919a3ec6-9957-5da3-a85c-6893a66b81de",
+        "88ef1b32-05e8-52fd-b555-3150fa1e1470"
+      ],
+      "sources": [
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md",
+        "18-xu-ly-su-co.md",
+        "03-tai-khoan-dang-nhap-bao-mat.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 966.3139847107232,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.028200913220643997,
+        "search": 45.71556579321623,
+        "readiness_filter": 4.733514040708542,
+        "rerank": 906.1566600576043
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-005",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "a054c61e-a3cf-5ca4-9000-b4865e1d6e1a",
+        "d03d86ca-4287-5b0a-9bba-25f1c9c525d3",
+        "27ef928d-92cb-5b88-8fc1-bb4296bb21ee",
+        "5a069133-3622-52be-acbc-6767178bdbb4",
+        "59250ef8-b4ea-5eb8-b8f1-56256409f6e3"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "18-xu-ly-su-co.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 575.7332229986787,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.028767157346010208,
+        "search": 32.560689840465784,
+        "readiness_filter": 3.863248974084854,
+        "rerank": 532.2565580718219
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-005",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "a054c61e-a3cf-5ca4-9000-b4865e1d6e1a",
+        "aa74235c-cd7c-5289-8247-f3e8a7626885",
+        "27ef928d-92cb-5b88-8fc1-bb4296bb21ee",
+        "5a069133-3622-52be-acbc-6767178bdbb4",
+        "f1f16b21-c814-51c4-b91b-458767841873"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "18-xu-ly-su-co.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 36.429090425372124,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.020926818251609802,
+        "search": 30.453986022621393,
+        "readiness_filter": 4.318001214414835
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-006",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "d03d86ca-4287-5b0a-9bba-25f1c9c525d3",
+        "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+        "4afc89fd-f656-5324-8b94-bc918442ce10",
+        "6799833e-580f-52d5-8e8b-c476890cbcee",
+        "b1f9da28-fde4-5d58-a2af-672049b93009"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "05-quan-ly-workspace.md",
+        "01-gioi-thieu-raghub.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6934264036172708,
+      "elapsed_ms": 37.01278427615762,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03154529258608818,
+        "search": 31.650598626583815,
+        "readiness_filter": 3.3987462520599365
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-006",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "4afc89fd-f656-5324-8b94-bc918442ce10",
+        "6799833e-580f-52d5-8e8b-c476890cbcee",
+        "560aebce-d1f5-5d1e-aad8-b9efd8128f44",
+        "d03d86ca-4287-5b0a-9bba-25f1c9c525d3",
+        "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd"
+      ],
+      "sources": [
+        "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "05-quan-ly-workspace.md",
+        "02-bat-dau-nhanh.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "04-nguoi-dung-vai-tro-phan-quyen.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.8503449055347546,
+      "elapsed_ms": 2943.4629320167005,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.019384082406759262,
+        "search": 31.968925148248672,
+        "readiness_filter": 3.4410939551889896,
+        "rerank": 2901.3772709295154
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-007",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "ca878263-b040-5a96-88f7-f67b6ced296e",
+        "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+        "61f1bf6c-1393-5e1a-8b63-d67b3f355b73",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 970.1829929836094,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03865314647555351,
+        "search": 24.68543080613017,
+        "readiness_filter": 3.7294989451766014,
+        "rerank": 934.2772886157036
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-007",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b",
+        "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+        "ca878263-b040-5a96-88f7-f67b6ced296e",
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "elapsed_ms": 41.2186817266047,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.024348031729459763,
+        "search": 34.45855528116226,
+        "readiness_filter": 4.768528044223785
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-008",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+        "1f369ee8-d622-5701-9996-26efdc8a1736",
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "15-trien-khai-self-host.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9828920819566879,
+      "elapsed_ms": 1651.0347472503781,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03244727849960327,
+        "search": 40.86201824247837,
+        "readiness_filter": 7.57621182128787,
+        "rerank": 1589.9506411515176
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-008",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+        "8701117b-582e-5626-8750-42d5ba8c4f92",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "1f369ee8-d622-5701-9996-26efdc8a1736"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.75,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.787702056960637,
+      "elapsed_ms": 47.479123808443546,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02683699131011963,
+        "search": 41.152243968099356,
+        "readiness_filter": 4.20658802613616
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-009",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "0aec7717-a62a-5863-897d-ddaeda64eda2",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "b7bdd219-fa2f-5cfe-9eff-185e47fa2345"
+      ],
+      "sources": [
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1473.6649128608406,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.04290137439966202,
+        "search": 54.14994386956096,
+        "readiness_filter": 4.628071095794439,
+        "rerank": 1402.1887690760195
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-009",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "0aec7717-a62a-5863-897d-ddaeda64eda2",
+        "8701117b-582e-5626-8750-42d5ba8c4f92",
+        "7e42d24e-97a5-54e8-a2ef-b82326f0bb08",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 30.004950240254402,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.026479829102754593,
+        "search": 24.827197194099426,
+        "readiness_filter": 3.2479469664394855
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-010",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "af461524-60d1-553e-8aeb-593a7f55700e",
+        "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+        "096e678b-7f36-5f3c-9d30-d79e100355c0",
+        "8032a1f0-2d59-5feb-a9cc-c7b03496ae5b",
+        "5355fa8c-ccb6-5619-b01a-5a86fb30ac8c"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "05-quan-ly-workspace.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "elapsed_ms": 1029.3597909621894,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03212224692106247,
+        "search": 33.49182615056634,
+        "readiness_filter": 4.71156183630228,
+        "rerank": 982.8345403075218
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-010",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "af461524-60d1-553e-8aeb-593a7f55700e",
+        "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+        "096e678b-7f36-5f3c-9d30-d79e100355c0",
+        "8032a1f0-2d59-5feb-a9cc-c7b03496ae5b",
+        "5355fa8c-ccb6-5619-b01a-5a86fb30ac8c"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "05-quan-ly-workspace.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "elapsed_ms": 36.51491412892938,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025477726012468338,
+        "search": 30.13528510928154,
+        "readiness_filter": 4.14716312661767
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-011",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "5edae44e-6ac7-5d94-a271-eccc00af4d20",
+        "29f44ce4-2e0f-526a-bd11-45693b0833d9",
+        "04be606e-d105-5de6-9425-892f8c16a063",
+        "7ef8977e-8bda-5f7d-9083-89c1a8deb5e8",
+        "af461524-60d1-553e-8aeb-593a7f55700e"
+      ],
+      "sources": [
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 1750.0983020290732,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.033482909202575684,
+        "search": 32.58715430274606,
+        "readiness_filter": 4.422709345817566,
+        "rerank": 1705.1059012301266
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-011",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "29f44ce4-2e0f-526a-bd11-45693b0833d9",
+        "5edae44e-6ac7-5d94-a271-eccc00af4d20",
+        "eea4710c-6d46-5df6-af8d-0360f7a6fa94",
+        "7ef8977e-8bda-5f7d-9083-89c1a8deb5e8",
+        "af461524-60d1-553e-8aeb-593a7f55700e"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "18-xu-ly-su-co.md",
+        "06-tai-lieu-upload-va-xu-ly.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 42.523302137851715,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.021175015717744827,
+        "search": 36.34991217404604,
+        "readiness_filter": 4.573645070195198
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-012",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "64da956c-bfa9-5f28-b5ab-912109a1e76b",
+        "c61628e1-cf67-5204-bc51-df3b69d72054",
+        "005ca63c-e535-528f-9909-57ff8b74f9f8",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "a863f9a9-e569-5200-aa29-46d3d370f052"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "01-gioi-thieu-raghub.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.2640681225725909,
+      "elapsed_ms": 35.09823465719819,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02478901296854019,
+        "search": 29.966433998197317,
+        "readiness_filter": 3.4099039621651173
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-012",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "3acdce95-59db-5513-b802-18e75569505d",
+        "64da956c-bfa9-5f28-b5ab-912109a1e76b",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "c61628e1-cf67-5204-bc51-df3b69d72054",
+        "005ca63c-e535-528f-9909-57ff8b74f9f8"
+      ],
+      "sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "01-gioi-thieu-raghub.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "elapsed_ms": 870.4944718629122,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.022226013243198395,
+        "search": 28.636612929403782,
+        "readiness_filter": 3.9742691442370415,
+        "rerank": 831.3621091656387
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-013",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "1615655b-c6d4-584c-8d70-d9c7f8b27aa2",
+        "70d95a6e-6a70-57b3-b27a-af4602a9dd0e",
+        "75f101e8-eaa5-5428-8ee6-750301ed06d5",
+        "7c0b6b37-bc4f-5be9-8271-20fb96686cd6",
+        "623edcc1-e7ba-51ac-958f-206789a42bca"
+      ],
+      "sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "10-nhung-widget-vao-website.md",
+        "00-danh-muc-tai-lieu.md",
+        "18-xu-ly-su-co.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1017.9740702733397,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03223307430744171,
+        "search": 31.666353810578585,
+        "readiness_filter": 4.227951169013977,
+        "rerank": 974.9108608812094
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-013",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "1615655b-c6d4-584c-8d70-d9c7f8b27aa2",
+        "eea4710c-6d46-5df6-af8d-0360f7a6fa94",
+        "50a918d7-af75-53a0-812e-f03c53478ec4",
+        "e5a08ece-64d8-58e0-bafc-18925d4e77d6",
+        "e5b212c8-808f-59e9-8451-204fe10f8622"
+      ],
+      "sources": [
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 40.4082708992064,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02453429624438286,
+        "search": 34.0035785920918,
+        "readiness_filter": 4.564784932881594
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-014",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "623edcc1-e7ba-51ac-958f-206789a42bca",
+        "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+        "8743528b-f921-5bfc-b6d7-7b3b6d375bc7",
+        "50a918d7-af75-53a0-812e-f03c53478ec4",
+        "60185b45-d248-5951-9217-681fd5f614ca"
+      ],
+      "sources": [
+        "09-quan-ly-chatbot.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "02-bat-dau-nhanh.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.625,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 50.75929220765829,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.033629126846790314,
+        "search": 44.905432034283876,
+        "readiness_filter": 3.7496909499168396
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-014",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "cdbb1f64-c6be-5440-a7fb-19f47b37fb36",
+        "623edcc1-e7ba-51ac-958f-206789a42bca",
+        "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+        "fecea456-5db9-5d6b-98d5-ce87c4c2bc51",
+        "20cb2c41-b1ae-597a-9825-809635f14d81"
+      ],
+      "sources": [
+        "01-gioi-thieu-raghub.md",
+        "09-quan-ly-chatbot.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "09-quan-ly-chatbot.md",
+        "09-quan-ly-chatbot.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.625,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1074.2006278596818,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.02207886427640915,
+        "search": 32.71555108949542,
+        "readiness_filter": 3.4114508889615536,
+        "rerank": 1030.7735283859074
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-015",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0",
+        "387bf70b-db40-55ba-bb30-e9c7bd5f02e6",
+        "6bdc6ba5-2273-587e-ae98-13041a254432",
+        "d58f7d0d-8875-5b41-b3d3-60ec0f1d448e",
+        "1c269c6e-0716-59af-a954-6e5b1d0ad4fa"
+      ],
+      "sources": [
+        "10-nhung-widget-vao-website.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "00-danh-muc-tai-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 34.12750503048301,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03334507346153259,
+        "search": 28.68027798831463,
+        "readiness_filter": 3.747168928384781
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-015",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0",
+        "04da9445-1642-5f7f-8f9e-fc8225fde379",
+        "6bdc6ba5-2273-587e-ae98-13041a254432",
+        "62cbecae-9a9b-5d80-923e-7c1b48d5f00d",
+        "1baf0ce9-152b-5732-9f67-b87792fa6e01"
+      ],
+      "sources": [
+        "10-nhung-widget-vao-website.md",
+        "10-nhung-widget-vao-website.md",
+        "00-danh-muc-tai-lieu.md",
+        "10-nhung-widget-vao-website.md",
+        "10-nhung-widget-vao-website.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1346.1828180588782,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.025020912289619446,
+        "search": 33.27526804059744,
+        "readiness_filter": 4.372940398752689,
+        "rerank": 1301.6360742039979
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-016",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "496e623f-60cf-5287-b8dc-fc587409e70b",
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "8a543825-2ffd-5f7c-a8f6-5e347b7fbda6",
+        "0e7008da-493b-5c35-be6f-e5b579ee8b8f",
+        "0a40b589-ac50-5874-bd72-8e39ccf1293f"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "10-nhung-widget-vao-website.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "05-quan-ly-workspace.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 29.26170127466321,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03275508061051369,
+        "search": 24.383564945310354,
+        "readiness_filter": 3.1837490387260914
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-016",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "496e623f-60cf-5287-b8dc-fc587409e70b",
+        "8a543825-2ffd-5f7c-a8f6-5e347b7fbda6",
+        "58310cfc-2f71-56c3-99d5-8ffadbd0fc03",
+        "f08210ee-f2c4-5d0f-8007-720be09ef3bb"
+      ],
+      "sources": [
+        "10-nhung-widget-vao-website.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "10-nhung-widget-vao-website.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 747.0976230688393,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.019843224436044693,
+        "search": 31.91840508952737,
+        "readiness_filter": 3.6649289540946484,
+        "rerank": 704.6112362295389
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-017",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "97c938a8-b858-5c53-9861-00a468af2160",
+        "687b5e7e-f571-5484-ba4b-eae6a2ea2bd7",
+        "1bd99ca9-6da9-5062-b73a-0af761cab9ea",
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "0e193741-68f0-5b56-aed4-24c2f3ad5d1f"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "15-trien-khai-self-host.md",
+        "01-gioi-thieu-raghub.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 38.295157719403505,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.033082906156778336,
+        "search": 32.4460007250309,
+        "readiness_filter": 4.090428818017244
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-017",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "97c938a8-b858-5c53-9861-00a468af2160",
+        "1bd99ca9-6da9-5062-b73a-0af761cab9ea",
+        "687b5e7e-f571-5484-ba4b-eae6a2ea2bd7",
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "ec314728-3629-5a33-a66d-d5a34c6222f6"
+      ],
+      "sources": [
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "01-gioi-thieu-raghub.md",
+        "15-trien-khai-self-host.md",
+        "16-backup-restore-nang-cap.md",
+        "18-xu-ly-su-co.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 930.9094692580402,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.0210409052670002,
+        "search": 25.421425700187683,
+        "readiness_filter": 3.1451908871531487,
+        "rerank": 896.1284440010786
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-018",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "aba72a24-bb59-564f-841c-fce51af1117b",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "f561d899-d929-5799-99a8-6a3e7961a434"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "16-backup-restore-nang-cap.md",
+        "10-nhung-widget-vao-website.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6934264036172708,
+      "elapsed_ms": 34.24384072422981,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.028983224183321,
+        "search": 28.634261339902878,
+        "readiness_filter": 3.142712637782097
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-018",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "aba72a24-bb59-564f-841c-fce51af1117b",
+        "13efd258-23c2-59af-8635-e50e8453828e",
+        "f561d899-d929-5799-99a8-6a3e7961a434"
+      ],
+      "sources": [
+        "16-backup-restore-nang-cap.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1095.3550450503826,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.0348738394677639,
+        "search": 34.96377496048808,
+        "readiness_filter": 4.715226124972105,
+        "rerank": 1049.0206079557538
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-019",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "ec314728-3629-5a33-a66d-d5a34c6222f6",
+        "80f33d52-513c-5f34-84d1-198f894d894e",
+        "5791048f-991f-56db-bb49-f954cceb13c9",
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "44029638-c7d6-5fa4-9793-9bec1d6d88d1"
+      ],
+      "sources": [
+        "18-xu-ly-su-co.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "14-van-hanh-he-thong-hang-ngay.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1513.873228803277,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03385497257113457,
+        "search": 38.75709418207407,
+        "readiness_filter": 3.1284401193261147,
+        "rerank": 1464.1382340341806
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-019",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "ec314728-3629-5a33-a66d-d5a34c6222f6",
+        "80f33d52-513c-5f34-84d1-198f894d894e",
+        "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "44029638-c7d6-5fa4-9793-9bec1d6d88d1",
+        "5791048f-991f-56db-bb49-f954cceb13c9"
+      ],
+      "sources": [
+        "18-xu-ly-su-co.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "14-van-hanh-he-thong-hang-ngay.md",
+        "12-local-ai-ollama-va-embedding.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9828920819566879,
+      "elapsed_ms": 49.73312607035041,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.0246390700340271,
+        "search": 43.6528748832643,
+        "readiness_filter": 4.474879242479801
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-020",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "ddb64d9f-dfb0-5a7a-8703-dd9845aeb469",
+        "6f984030-dbec-57a8-9ea4-18bb10a98ccc",
+        "1f369ee8-d622-5701-9996-26efdc8a1736",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1597.090508788824,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03591831773519516,
+        "search": 45.59413902461529,
+        "readiness_filter": 4.898296669125557,
+        "rerank": 1537.9818161018193
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-020",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "6f984030-dbec-57a8-9ea4-18bb10a98ccc",
+        "ddb64d9f-dfb0-5a7a-8703-dd9845aeb469",
+        "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+        "87f82ebc-4805-5296-bf19-c489ea966f78"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 32.99308707937598,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.024955254048109055,
+        "search": 27.73551782593131,
+        "readiness_filter": 3.5811439156532288
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-021",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "f5187b12-6823-5782-8148-36a7eadf205a",
+        "06b83f13-32f6-5aa6-ae62-fe8da9fe3f58",
+        "10ec47d4-b693-54e5-b0a1-cf5f919baa3d",
+        "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94",
+        "6e0b2258-64ca-5ef4-a895-1260f1bbe821"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "elapsed_ms": 37.92563173919916,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03450969234108925,
+        "search": 32.90399629622698,
+        "readiness_filter": 3.2734167762100697
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-021",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "f5187b12-6823-5782-8148-36a7eadf205a",
+        "6e0b2258-64ca-5ef4-a895-1260f1bbe821",
+        "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94",
+        "06b83f13-32f6-5aa6-ae62-fe8da9fe3f58",
+        "10ec47d4-b693-54e5-b0a1-cf5f919baa3d"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 825.0966039486229,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.021688174456357956,
+        "search": 30.767687130719423,
+        "readiness_filter": 2.9102866537868977,
+        "rerank": 784.6226203255355
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-022",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "6993fbd5-1008-56e6-9b5d-d68d13240859",
+        "6b608707-a1e1-5bff-9ccf-30488652b1ae",
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a",
+        "b3ae12ab-1e47-5a97-a37f-a7fc97be9a80",
+        "0e7008da-493b-5c35-be6f-e5b579ee8b8f"
+      ],
+      "sources": [
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "elapsed_ms": 891.2202576175332,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.030701979994773865,
+        "search": 34.129636362195015,
+        "readiness_filter": 3.5824859514832497,
+        "rerank": 846.0378721356392
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-022",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "06b83f13-32f6-5aa6-ae62-fe8da9fe3f58",
+        "f5187b12-6823-5782-8148-36a7eadf205a",
+        "b3ae12ab-1e47-5a97-a37f-a7fc97be9a80",
+        "6993fbd5-1008-56e6-9b5d-d68d13240859",
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "13-thay-embedding-va-reindex-an-toan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "elapsed_ms": 38.3171527646482,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02034660428762436,
+        "search": 31.85079013928771,
+        "readiness_filter": 5.087797064334154
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-023",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "c371aa7b-2083-55fa-98aa-7775a0c11f15",
+        "b4a18092-9bf9-5e30-b021-982d693c8de0",
+        "f3869ed5-9e66-5174-9ff0-04f429ad0fff",
+        "4f768303-9e4e-5fd7-ba52-9eacaea37231"
+      ],
+      "sources": [
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "10-nhung-widget-vao-website.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1237.8554847091436,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.026773661375045776,
+        "search": 31.309287063777447,
+        "readiness_filter": 3.5008443519473076,
+        "rerank": 1196.4471531100571
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-023",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "c371aa7b-2083-55fa-98aa-7775a0c11f15",
+        "92ac1e24-30c2-58f7-bfe5-fa0af685ffbb",
+        "0d1fbe77-7df0-58ae-90e1-589430d0d953",
+        "0e193741-68f0-5b56-aed4-24c2f3ad5d1f"
+      ],
+      "sources": [
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "01-gioi-thieu-raghub.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 33.91538979485631,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02294778823852539,
+        "search": 29.499002266675234,
+        "readiness_filter": 2.9549780301749706
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-024",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "c8609870-a439-5819-aa56-a5c8f9c71e79",
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "e5e07706-e9b1-5393-b7c1-219ef7be383b",
+        "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d",
+        "ddb64d9f-dfb0-5a7a-8703-dd9845aeb469"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "15-trien-khai-self-host.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "elapsed_ms": 32.16927731409669,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.03233365714550018,
+        "search": 26.977341156452894,
+        "readiness_filter": 3.453026060014963
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-024",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "c8609870-a439-5819-aa56-a5c8f9c71e79",
+        "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d",
+        "6afdbf0d-0abf-5af6-af99-3e217a1ab5b5",
+        "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "6f984030-dbec-57a8-9ea4-18bb10a98ccc"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "16-backup-restore-nang-cap.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "15-trien-khai-self-host.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 1135.6784012168646,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.021520070731639862,
+        "search": 30.22604901343584,
+        "readiness_filter": 3.303136210888624,
+        "rerank": 1095.826089847833
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-025",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "71d7a645-31aa-5fe6-9796-bb2eb4e31b84",
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "b4a18092-9bf9-5e30-b021-982d693c8de0",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "adc0c83a-2b5c-503e-9475-58a9c9af686b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "16-backup-restore-nang-cap.md",
+        "16-backup-restore-nang-cap.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 34.024481661617756,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.036295969039201736,
+        "search": 29.058595653623343,
+        "readiness_filter": 3.1224703416228294
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-025",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "71d7a645-31aa-5fe6-9796-bb2eb4e31b84",
+        "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "adc0c83a-2b5c-503e-9475-58a9c9af686b",
+        "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "aba72a24-bb59-564f-841c-fce51af1117b"
+      ],
+      "sources": [
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "16-backup-restore-nang-cap.md",
+        "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+      ],
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "elapsed_ms": 1005.3053279407322,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.021856743842363358,
+        "search": 30.185065232217312,
+        "readiness_filter": 3.596617840230465,
+        "rerank": 965.129432734102
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-026",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "e8e732d9-d515-5598-9d51-67a9bcefe391",
+        "42f32d20-8da1-504f-95ba-7d361342a77c",
+        "6807fbf7-a86f-59b5-83c5-1599eefad269",
+        "f561d899-d929-5799-99a8-6a3e7961a434",
+        "07b35e27-9c8a-5bbf-8904-600e66138563"
+      ],
+      "sources": [
+        "01-gioi-thieu-raghub.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "elapsed_ms": 38.1435751914978,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.028592068701982498,
+        "search": 32.04305097460747,
+        "readiness_filter": 4.340995103120804
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-026",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "42f32d20-8da1-504f-95ba-7d361342a77c",
+        "e8e732d9-d515-5598-9d51-67a9bcefe391",
+        "6807fbf7-a86f-59b5-83c5-1599eefad269",
+        "0df68d94-02ea-5f66-b020-c4d187c7378d",
+        "ac1a9c70-31d8-53bd-ba55-05be7b06bb72"
+      ],
+      "sources": [
+        "11-cau-hinh-ai-provider-va-model.md",
+        "01-gioi-thieu-raghub.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "12-local-ai-ollama-va-embedding.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1111.67999682948,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.02505490556359291,
+        "search": 28.16031826660037,
+        "readiness_filter": 3.454050049185753,
+        "rerank": 1072.1709411591291
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-027",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "fff5dcce-7e3d-5313-b610-369f8bf7cc6a",
+        "5ed9a000-011c-5196-b5b1-2676b5bb402e",
+        "29b1d4b2-5193-50b0-906f-739beb09b3c4",
+        "95011006-f227-51e5-84a7-d107e42ec8c5",
+        "e8e732d9-d515-5598-9d51-67a9bcefe391"
+      ],
+      "sources": [
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "11-cau-hinh-ai-provider-va-model.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "01-gioi-thieu-raghub.md",
+        "01-gioi-thieu-raghub.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.25,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.19519002499605084,
+      "elapsed_ms": 63.07611474767327,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.034254975616931915,
+        "search": 57.3342670686543,
+        "readiness_filter": 3.7587638944387436
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-027",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "0df296eb-35e9-5307-afca-0b06409de0bf",
+        "95011006-f227-51e5-84a7-d107e42ec8c5",
+        "e8e732d9-d515-5598-9d51-67a9bcefe391",
+        "29b1d4b2-5193-50b0-906f-739beb09b3c4",
+        "5ed9a000-011c-5196-b5b1-2676b5bb402e"
+      ],
+      "sources": [
+        "11-cau-hinh-ai-provider-va-model.md",
+        "01-gioi-thieu-raghub.md",
+        "01-gioi-thieu-raghub.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "11-cau-hinh-ai-provider-va-model.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.5585075862632192,
+      "elapsed_ms": 948.4629239886999,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.028014183044433594,
+        "search": 31.056332401931286,
+        "readiness_filter": 3.6026369780302048,
+        "rerank": 907.2484876960516
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-028",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "8e4c50c6-97af-5fb0-a59e-ed424eef27bf",
+        "14fa1ce2-631c-599a-8292-a35e74ceee25",
+        "c5ce7139-b045-570b-984a-370b397c42cf",
+        "d3a1fdaa-791f-5a11-9795-e5087ed91785",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "12-local-ai-ollama-va-embedding.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "elapsed_ms": 1291.65947297588,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.03770226612687111,
+        "search": 30.14401299878955,
+        "readiness_filter": 3.655819222331047,
+        "rerank": 1249.8456840403378
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-028",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "8e4c50c6-97af-5fb0-a59e-ed424eef27bf",
+        "3893ed7a-7981-5e74-bd00-fc0e565b742b",
+        "33396475-bf23-5e5d-be96-f6e384870409",
+        "9d062ea4-72b6-52c0-9824-3f194b8e2617",
+        "d3a1fdaa-791f-5a11-9795-e5087ed91785"
+      ],
+      "sources": [
+        "15-trien-khai-self-host.md",
+        "08-tim-kiem-chat-va-trich-dan.md",
+        "13-thay-embedding-va-reindex-an-toan.md",
+        "10-nhung-widget-vao-website.md",
+        "12-local-ai-ollama-va-embedding.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "elapsed_ms": 35.057066939771175,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02513127401471138,
+        "search": 29.689982067793608,
+        "readiness_filter": 3.708277363330126
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-029",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9060254355346823,
+      "elapsed_ms": 52.15190909802914,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.033192336559295654,
+        "search": 42.419783771038055,
+        "readiness_filter": 6.5387459471821785
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-029",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 867.3574193380773,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.027231872081756592,
+        "search": 54.027930833399296,
+        "readiness_filter": 3.001541830599308,
+        "rerank": 802.6888640597463
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-030",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "29fb6365-9eb4-573b-8820-6d3bc5b4d872"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1357.9208180308342,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.032709911465644836,
+        "search": 28.53628108277917,
+        "readiness_filter": 3.2552401535212994,
+        "rerank": 1319.809121079743
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-030",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "29fb6365-9eb4-573b-8820-6d3bc5b4d872"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 33.24534557759762,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02440623939037323,
+        "search": 28.167176991701126,
+        "readiness_filter": 3.247310873121023
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-031",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "01-gioi-thieu-raghub.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 983.7997420690954,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.04277704283595085,
+        "search": 23.953234311193228,
+        "readiness_filter": 3.038163296878338,
+        "rerank": 950.1550099812448
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-031",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "37c8bf3c-3a63-5169-adba-ae28f2a1481f",
+        "c02c21cd-387e-5233-9cec-13040759c374"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 36.63687780499458,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.02082809805870056,
+        "search": 31.522626988589764,
+        "readiness_filter": 3.598366864025593
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-032",
+      "repeat": 2,
+      "mode": "on",
+      "chunk_ids": [
+        "ad825e11-ed3a-5a3f-82dc-d40a80cf820c",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "5edae44e-6ac7-5d94-a271-eccc00af4d20",
+        "3acdce95-59db-5513-b802-18e75569505d"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "01-gioi-thieu-raghub.md",
+        "06-tai-lieu-upload-va-xu-ly.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 1444.6832612156868,
+      "rerank_status": [
+        "OK"
+      ],
+      "stage_ms": {
+        "query_embedding": 0.026631169021129608,
+        "search": 35.05017003044486,
+        "readiness_filter": 3.5121431574225426,
+        "rerank": 1399.9923230148852
+      },
+      "error": null
+    },
+    {
+      "case_id": "raghub-032",
+      "repeat": 2,
+      "mode": "off",
+      "chunk_ids": [
+        "ad825e11-ed3a-5a3f-82dc-d40a80cf820c",
+        "b6699539-06c9-5a23-ba60-fcfdf840c871",
+        "0d1fbe77-7df0-58ae-90e1-589430d0d953",
+        "0e193741-68f0-5b56-aed4-24c2f3ad5d1f",
+        "3acdce95-59db-5513-b802-18e75569505d"
+      ],
+      "sources": [
+        "20-doi-phat-trien-va-dong-gop.md",
+        "20-doi-phat-trien-va-dong-gop.md",
+        "01-gioi-thieu-raghub.md",
+        "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "08-tim-kiem-chat-va-trich-dan.md"
+      ],
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "elapsed_ms": 46.230501029640436,
+      "rerank_status": [],
+      "stage_ms": {
+        "query_embedding": 0.025842804461717606,
+        "search": 39.570786990225315,
+        "readiness_filter": 4.489496350288391
+      },
+      "error": null
+    }
+  ],
+  "workspace_rerank_config": {
+    "candidate_limit": 25,
+    "top_n": 5,
+    "timeout_seconds": 10.0,
+    "mode": "local"
+  },
+  "runtime_settings": {
+    "rag_hardware_profile": "lite_cpu",
+    "rag_retrieval_candidates": 15,
+    "rag_rrf_k": 90,
+    "rag_max_chunks_per_document": 5,
+    "rag_rerank_source_count": 12,
+    "rag_adaptive_rerank_enabled": false,
+    "rag_relevance_gate_enabled": false,
+    "rag_evidence_selection_enabled": false,
+    "rag_neighbor_expansion_enabled": false
+  },
+  "latency_note": "Warm retrieval use-case only; query embedding generated once per question and reused for both modes. No chat generation, HTTP or LLM latency included.",
+  "model_warmup_ms": 51426.37539189309,
+  "effective_rerank_candidates": 12,
+  "embedding_p50_ms": 228.90061791986227,
+  "embedding_p95_ms": 302.39412980154157,
+  "summary": {
+    "off": {
+      "requests": 64,
+      "errors": 0,
+      "hit@5": 0.9375,
+      "recall@5": 0.8424479166666666,
+      "mrr@5": 0.7015625,
+      "ndcg@5": 0.7124361465061594,
+      "p50_ms": 45.36149790510535,
+      "p95_ms": 129.67482209205627,
+      "fallbacks": 0,
+      "rerank_ok": 0
+    },
+    "on": {
+      "requests": 64,
+      "errors": 0,
+      "hit@5": 0.9375,
+      "recall@5": 0.8841145833333334,
+      "mrr@5": 0.859375,
+      "ndcg@5": 0.8381532170696371,
+      "p50_ms": 1140.5050233006477,
+      "p95_ms": 1838.7867300771177,
+      "fallbacks": 0,
+      "rerank_ok": 64
+    }
+  },
+  "workspace_config_unchanged": true,
+  "index_unchanged": true,
+  "post_check": {
+    "corpus_unchanged": true,
+    "ready_chunks": 370,
+    "workspace_config_unchanged": true,
+    "index_unchanged": true
+  },
+  "deployment": "develop-53fd26b"
+}

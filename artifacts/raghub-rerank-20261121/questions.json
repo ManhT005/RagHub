@@ -1,0 +1,895 @@
+[
+  {
+    "id": "raghub-001",
+    "question": "Tôi có tự đăng ký tài khoản RAGHub từ màn hình đăng nhập được không?",
+    "evidence_anchors": [
+      "Không có đăng ký công khai"
+    ],
+    "supporting_chunk_ids": [
+      "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+      "de278f75-6d2b-5a18-a035-33744b3b1115",
+      "d40df771-1ec7-5df9-8a6e-a95c428cf056"
+    ],
+    "supporting_sources": [
+      "03-tai-khoan-dang-nhap-bao-mat.md",
+      "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "3456e27e-79a3-598d-b8e3-b08d71fe3dca",
+        "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "content": "3. Tôi có thể tự đăng ký tài khoản không?\n\nKhông. RAGHub không có đăng ký công khai; Owner đầu tiên qua setup, tài khoản sau do ADMIN tạo."
+      },
+      {
+        "chunk_id": "de278f75-6d2b-5a18-a035-33744b3b1115",
+        "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+        "content": "Tổng quan\n\nRAGHub dùng tài khoản local, access token ngắn hạn và refresh cookie xoay vòng.\nKhông có đăng ký công khai. Tài khoản đầu tiên được tạo bởi setup; các tài khoản\ntiếp theo do ADMIN tạo trong Console."
+      },
+      {
+        "chunk_id": "d40df771-1ec7-5df9-8a6e-a95c428cf056",
+        "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+        "content": "Không có đăng ký công khai\n\n- Người dùng không thể tự tạo tài khoản từ màn hình đăng nhập.\n- Owner đầu tiên được tạo duy nhất qua `/setup` hoặc CLI bootstrap hợp lệ.\n- ADMIN tạo các tài khoản còn lại tại `/system/users`.\n- Tài khoản mới phải đổi mật khẩu theo chính sách của tổ chức nếu được yêu cầu."
+      }
+    ]
+  },
+  {
+    "id": "raghub-002",
+    "question": "Access token và phiên refresh mặc định tồn tại bao lâu?",
+    "evidence_anchors": [
+      "15 phút",
+      "7 ngày"
+    ],
+    "supporting_chunk_ids": [
+      "bc481132-12eb-539a-b7ed-810ff27def55",
+      "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+      "d74f51db-2086-5754-965d-3d483dcbe10b"
+    ],
+    "supporting_sources": [
+      "03-tai-khoan-dang-nhap-bao-mat.md",
+      "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "bc481132-12eb-539a-b7ed-810ff27def55",
+        "source": "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "content": "Bảo mật mật khẩu và session\n\n- Mật khẩu băm bằng Argon2.\n- Access token mặc định 15 phút.\n- Refresh session mặc định 7 ngày.\n- Refresh token lưu server dưới dạng hash và xoay vòng.\n- Cookie `HttpOnly`, `SameSite=Lax`, `Secure` ngoài development/test.\n- Đổi/reset mật khẩu thu hồi phiên cũ.\n- Logout thu hồi session hiện tại."
+      },
+      {
+        "chunk_id": "8fa9eae8-9baf-530c-bddf-3fec94df8ea4",
+        "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+        "content": "Access token và refresh cookie\n\n- Access token mặc định hết hạn sau 15 phút.\n- Refresh session mặc định tồn tại 7 ngày.\n- Refresh token được lưu server dưới dạng hash và xoay vòng khi refresh.\n- Cookie refresh có `HttpOnly` và `SameSite=Lax`.\n- Cookie có `Secure` ở môi trường ngoài development/test.\n- Trình duyệt không cho JavaScript đọc cookie `HttpOnly`.\n- Tái sử dụng refresh token đã bị thu hồi có thể thu hồi toàn bộ session người dùng."
+      },
+      {
+        "chunk_id": "d74f51db-2086-5754-965d-3d483dcbe10b",
+        "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+        "content": "Từ khóa tra cứu\n\nđăng nhập, quên mật khẩu, đổi mật khẩu, access token 15 phút, refresh token 7 ngày,\nArgon2, HttpOnly, SameSite Lax, Secure cookie, đăng xuất, phiên RAGHub"
+      }
+    ]
+  },
+  {
+    "id": "raghub-003",
+    "question": "Mật khẩu của tài khoản Owner tạo qua setup phải dài bao nhiêu ký tự?",
+    "evidence_anchors": [
+      "12 đến 128"
+    ],
+    "supporting_chunk_ids": [
+      "36fa0d2d-7226-5820-afa4-6f42f3308961",
+      "eb899234-66c3-56a3-889f-2afb9096c950"
+    ],
+    "supporting_sources": [
+      "02-bat-dau-nhanh.md",
+      "03-tai-khoan-dang-nhap-bao-mat.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "36fa0d2d-7226-5820-afa4-6f42f3308961",
+        "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+        "content": "Chính sách mật khẩu theo luồng\n\n- Setup Owner: từ 12 đến 128 ký tự.\n- Tài khoản do ADMIN tạo: tối thiểu 8 ký tự trong UI hiện hành.\n- Đổi mật khẩu: tối thiểu 8 ký tự trong UI hiện hành.\n- Nên dùng trình quản lý mật khẩu và chuỗi dài, riêng biệt.\n- Không gửi mật khẩu qua chat, email thường hoặc tài liệu workspace.\n\nMật khẩu được băm bằng Argon2; hệ thống không lưu mật khẩu dạng rõ."
+      },
+      {
+        "chunk_id": "eb899234-66c3-56a3-889f-2afb9096c950",
+        "source": "02-bat-dau-nhanh.md",
+        "content": "Bước 1: khởi tạo cài đặt\n\n1. Mở `https://<ten-mien-raghub>/setup`.\n2. Chọn `Kiểm tra lại` nếu một dịch vụ bắt buộc chưa sẵn sàng.\n3. Nhập Email Owner.\n4. Tạo mật khẩu từ 12 đến 128 ký tự.\n5. Nhập tên tổ chức và slug chữ thường.\n6. Chọn Local AI, provider bên ngoài hoặc bỏ qua cấu hình AI.\n7. Xác nhận và chọn `Hoàn tất cài đặt`.\n\nOwner là tên trải nghiệm setup. Membership được tạo trong tổ chức là `ADMIN`.\nSau khi thành công, `/setup` không thể dùng để tạo Owner thứ hai."
+      }
+    ]
+  },
+  {
+    "id": "raghub-004",
+    "question": "Đổi mật khẩu xong thì các phiên đăng nhập cũ có còn dùng được không?",
+    "evidence_anchors": [
+      "Đổi mật khẩu thành công",
+      "thu hồi"
+    ],
+    "supporting_chunk_ids": [
+      "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d"
+    ],
+    "supporting_sources": [
+      "03-tai-khoan-dang-nhap-bao-mat.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "f9e06ddb-b5a4-5cf3-9044-b5e6240f0b7d",
+        "source": "03-tai-khoan-dang-nhap-bao-mat.md",
+        "content": "Đổi mật khẩu khi đã đăng nhập\n\n1. Mở menu tài khoản ở góc trên.\n2. Chọn `Đổi mật khẩu`, hoặc mở `/app/security`.\n3. Nhập mật khẩu hiện tại.\n4. Nhập mật khẩu mới và xác nhận.\n5. Chọn `Đổi mật khẩu`.\n\nĐổi mật khẩu thành công thu hồi các phiên cũ. Phiên hiện tại nhận token mới."
+      }
+    ]
+  },
+  {
+    "id": "raghub-005",
+    "question": "Người có role WORKSPACE_ADMIN có tự nhìn thấy tất cả workspace không?",
+    "evidence_anchors": [
+      "WORKSPACE_ADMIN",
+      "Chỉ thấy workspace được gán"
+    ],
+    "supporting_chunk_ids": [
+      "27ef928d-92cb-5b88-8fc1-bb4296bb21ee"
+    ],
+    "supporting_sources": [
+      "04-nguoi-dung-vai-tro-phan-quyen.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "27ef928d-92cb-5b88-8fc1-bb4296bb21ee",
+        "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "content": "WORKSPACE_ADMIN\n\n- Không có quyền quản trị hệ thống mặc định.\n- Chỉ thấy workspace được gán.\n- Chỉ thực hiện hành động có permission tương ứng.\n- Không được xem hoặc quản lý provider credential cấp hệ thống.\n- Có thể được cấp nhiều hoặc ít quyền tùy nhiệm vụ."
+      }
+    ]
+  },
+  {
+    "id": "raghub-006",
+    "question": "Muốn gán và sửa quyền thành viên trong workspace thì cần quyền nào?",
+    "evidence_anchors": [
+      "member.manage",
+      "Gán"
+    ],
+    "supporting_chunk_ids": [
+      "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+      "4afc89fd-f656-5324-8b94-bc918442ce10"
+    ],
+    "supporting_sources": [
+      "04-nguoi-dung-vai-tro-phan-quyen.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+        "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "content": "Danh sách 11 quyền workspace\n\nRows 1-11\n| Permission | Nhãn UI | Ý nghĩa |\n|---|---|---|\n| `workspace.view` | Xem workspace | Mở workspace và xem thông tin cơ bản |\n| `workspace.edit` | Chỉnh sửa workspace | Sửa workspace, tạo/sửa chatbot, đổi chat/rerank |\n| `document.view` | Xem tài liệu | Xem danh sách, chi tiết và tải bản gốc |\n| `document.upload` | Tải tài liệu lên | Upload tài liệu mới |\n| `document.reindex` | Lập chỉ mục lại | Reindex hoặc retry tài liệu hợp lệ |\n| `document.delete` | Xóa tài liệu | Xóa mềm tài liệu và dữ liệu tìm kiếm liên quan |\n| `chat.use` | Chat với tri thức | Mở chat và gửi câu hỏi |\n| `ai.view` | Xem cấu hình AI | Xem model/cấu hình AI của workspace |\n| `ai.change_embedding` | Đổi embedding model | Đổi embedding và tốc độ embedding |\n| `member.view` | Xem thành viên | Xem danh sách thành viên workspace |\n| `member.manage` | Quản lý thành viên và quyền | Gán, sửa quyền hoặc gỡ thành viên |"
+      },
+      {
+        "chunk_id": "4afc89fd-f656-5324-8b94-bc918442ce10",
+        "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "content": "Gán người dùng vào workspace\n\n1. Mở `/app/workspaces/:workspaceId/members`.\n2. Chọn `+ Gán thành viên`.\n3. Chọn một thành viên đã tồn tại trong tổ chức.\n4. Chọn quyền cần thiết.\n5. Chọn `Lưu phân quyền`.\n\nChỉ người có `member.manage` hoặc ADMIN mới thấy và thực hiện thao tác quản lý."
+      }
+    ]
+  },
+  {
+    "id": "raghub-007",
+    "question": "RAGHub đang chia mỗi chunk bao nhiêu token và overlap bao nhiêu?",
+    "evidence_anchors": [
+      "450 token",
+      "60 token"
+    ],
+    "supporting_chunk_ids": [
+      "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+      "ca878263-b040-5a96-88f7-f67b6ced296e"
+    ],
+    "supporting_sources": [
+      "06-tai-lieu-upload-va-xu-ly.md",
+      "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "2cc44785-3c35-5bf1-8a5c-49c4be647bfd",
+        "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "content": "16. Chunk hiện được chia thế nào?\n\nMục tiêu 450 token, overlap 60 token và kích thước tối thiểu ưu tiên 80 token."
+      },
+      {
+        "chunk_id": "ca878263-b040-5a96-88f7-f67b6ced296e",
+        "source": "06-tai-lieu-upload-va-xu-ly.md",
+        "content": "Chunking hiện hành\n\n- Mục tiêu: 450 token mỗi chunk.\n- Overlap: 60 token.\n- Kích thước tối thiểu ưu tiên: 80 token.\n- Ranh giới trang/heading được giữ khi có thể.\n- Chiến lược nâng cao chưa phải tùy chọn chỉnh sửa trong UI."
+      }
+    ]
+  },
+  {
+    "id": "raghub-008",
+    "question": "Một PDF tối đa bao nhiêu trang và được OCR nhiều nhất bao nhiêu trang?",
+    "evidence_anchors": [
+      "PDF",
+      "70",
+      "50"
+    ],
+    "supporting_chunk_ids": [
+      "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+      "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+      "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+      "1f369ee8-d622-5701-9996-26efdc8a1736"
+    ],
+    "supporting_sources": [
+      "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+      "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "f9ee6cba-3375-5deb-801a-c3754d2d7df9",
+        "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "content": "12. Một PDF tối đa bao nhiêu trang?\n\nTối đa 70 trang; tối đa 50 trang cần OCR."
+      },
+      {
+        "chunk_id": "26176567-71d1-59c1-a8fc-6d5d4562ad29",
+        "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "content": "PDF\n\n- Ưu tiên PDF có text có thể chọn.\n- Trích xuất bảng bằng parser PDF khi khả dụng.\n- PDF scan cần OCR được bật ở deployment.\n- Tổng số trang PDF tối đa: 70.\n- Số trang cần OCR tối đa: 50."
+      },
+      {
+        "chunk_id": "b118792d-6a89-5c99-b8cf-5e5b9e26414b",
+        "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "content": "Giới hạn cứng\n\nRows 1-11\n| Giới hạn | Giá trị |\n|---|---:|\n| Kích thước file nén/upload | 25 MiB |\n| Kích thước giải nén | 100 MiB |\n| Trang PDF | 70 |\n| Trang OCR | 50 |\n| Token trích xuất | 80.000 |\n| Chunk | 250 |\n| Sheet XLSX | 50 |\n| Ô XLSX có dữ liệu | 200.000 |\n| Tỷ lệ giải nén ZIP | 100:1 |\nGiới hạn được kiểm tra trước hoặc trong ingestion. Vượt giới hạn trả lỗi an toàn và\nkhông nên được giải quyết bằng retry; hãy chia nhỏ hoặc làm sạch file."
+      },
+      {
+        "chunk_id": "1f369ee8-d622-5701-9996-26efdc8a1736",
+        "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "content": "Từ khóa tra cứu\n\nPDF, TXT UTF-8, Markdown, DOCX, HTML, HTM, XLSX, giới hạn upload,\n25 MiB, 100 MiB, OCR vie eng, 70 trang, 250 chunks, macro blocked"
+      }
+    ]
+  },
+  {
+    "id": "raghub-009",
+    "question": "File Excel được phép có tối đa bao nhiêu sheet và bao nhiêu ô dữ liệu?",
+    "evidence_anchors": [
+      "50 sheet",
+      "200.000"
+    ],
+    "supporting_chunk_ids": [
+      "0aec7717-a62a-5863-897d-ddaeda64eda2"
+    ],
+    "supporting_sources": [
+      "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "0aec7717-a62a-5863-897d-ddaeda64eda2",
+        "source": "07-dinh-dang-tai-lieu-va-chuan-bi-du-lieu.md",
+        "content": "XLSX\n\n- Đọc dữ liệu, không chạy công thức hoặc macro.\n- Tối đa 50 sheet.\n- Tối đa 200.000 ô có dữ liệu.\n- Workbook macro-enabled bị chặn.\n- Đặt tiêu đề cột rõ ràng và tránh merged cell phức tạp."
+      }
+    ]
+  },
+  {
+    "id": "raghub-010",
+    "question": "Tại sao nút tải tài liệu lên bị khóa khi workspace chưa chọn model embedding?",
+    "evidence_anchors": [
+      "document.upload",
+      "embedding model",
+      "reindex"
+    ],
+    "supporting_chunk_ids": [
+      "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+      "af461524-60d1-553e-8aeb-593a7f55700e",
+      "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd"
+    ],
+    "supporting_sources": [
+      "04-nguoi-dung-vai-tro-phan-quyen.md",
+      "06-tai-lieu-upload-va-xu-ly.md",
+      "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "068c5591-44c7-56aa-a0f3-20b54b90df9f",
+        "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "content": "9. Vì sao nút upload bị vô hiệu?\n\nThường do thiếu `document.upload`, chưa có embedding model hoặc workspace đang reindex."
+      },
+      {
+        "chunk_id": "af461524-60d1-553e-8aeb-593a7f55700e",
+        "source": "06-tai-lieu-upload-va-xu-ly.md",
+        "content": "Điều kiện để upload\n\n- Có quyền `document.upload`.\n- Workspace đã chọn embedding model.\n- Workspace không ở trạng thái `REINDEXING`.\n- File thuộc định dạng được hỗ trợ.\n- Mỗi file không rỗng và không vượt giới hạn upload.\n\nNút `+ Tải tài liệu lên` có thể xuất hiện nhưng bị vô hiệu nếu workspace chưa sẵn sàng."
+      },
+      {
+        "chunk_id": "0f70620c-9e4c-5a32-81d1-eaa3fdccd6dd",
+        "source": "04-nguoi-dung-vai-tro-phan-quyen.md",
+        "content": "Danh sách 11 quyền workspace\n\nRows 1-11\n| Permission | Nhãn UI | Ý nghĩa |\n|---|---|---|\n| `workspace.view` | Xem workspace | Mở workspace và xem thông tin cơ bản |\n| `workspace.edit` | Chỉnh sửa workspace | Sửa workspace, tạo/sửa chatbot, đổi chat/rerank |\n| `document.view` | Xem tài liệu | Xem danh sách, chi tiết và tải bản gốc |\n| `document.upload` | Tải tài liệu lên | Upload tài liệu mới |\n| `document.reindex` | Lập chỉ mục lại | Reindex hoặc retry tài liệu hợp lệ |\n| `document.delete` | Xóa tài liệu | Xóa mềm tài liệu và dữ liệu tìm kiếm liên quan |\n| `chat.use` | Chat với tri thức | Mở chat và gửi câu hỏi |\n| `ai.view` | Xem cấu hình AI | Xem model/cấu hình AI của workspace |\n| `ai.change_embedding` | Đổi embedding model | Đổi embedding và tốc độ embedding |\n| `member.view` | Xem thành viên | Xem danh sách thành viên workspace |\n| `member.manage` | Quản lý thành viên và quyền | Gán, sửa quyền hoặc gỡ thành viên |"
+      }
+    ]
+  },
+  {
+    "id": "raghub-011",
+    "question": "Sau khi upload, tài liệu đi qua những trạng thái nào trước khi sẵn sàng để chat?",
+    "evidence_anchors": [
+      "UPLOADED",
+      "CHUNKING",
+      "INDEXING"
+    ],
+    "supporting_chunk_ids": [
+      "2da1d157-71b9-5d48-9614-410dd4f4ffbb"
+    ],
+    "supporting_sources": [
+      "06-tai-lieu-upload-va-xu-ly.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "2da1d157-71b9-5d48-9614-410dd4f4ffbb",
+        "source": "06-tai-lieu-upload-va-xu-ly.md",
+        "content": "Các giai đoạn ingestion\n\nRows 1-8\n| Trạng thái kỹ thuật | Nhãn UI | Ý nghĩa |\n|---|---|---|\n| `UPLOADED` | Đã tải lên | File gốc đã được nhận |\n| `QUEUED` | Đang chờ | Công việc đang chờ worker |\n| `PARSING` | Đang đọc | Đang trích xuất nội dung |\n| `CHUNKING` | Đang chia chunks | Đang chia nội dung thành đoạn |\n| `EMBEDDING` | Đang embedding | Đang tạo vector |\n| `INDEXING` | Đang lập index | Đang ghi và xác nhận index |\n| `READY` | Sẵn sàng | Có thể dùng cho retrieval/chat |\n| `FAILED` | Thất bại | Xử lý dừng với mã lỗi an toàn |"
+      }
+    ]
+  },
+  {
+    "id": "raghub-012",
+    "question": "Nguồn trích dẫn trong câu trả lời do backend quản lý hay do model tự tạo?",
+    "evidence_anchors": [
+      "provenance",
+      "backend"
+    ],
+    "supporting_chunk_ids": [
+      "3acdce95-59db-5513-b802-18e75569505d",
+      "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b"
+    ],
+    "supporting_sources": [
+      "01-gioi-thieu-raghub.md",
+      "08-tim-kiem-chat-va-trich-dan.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "3acdce95-59db-5513-b802-18e75569505d",
+        "source": "08-tim-kiem-chat-va-trich-dan.md",
+        "content": "Tổng quan\n\nRAGHub kết hợp tìm kiếm từ khóa và vector, sau đó dùng các đoạn đã chọn làm context\ncho model chat. Citation provenance được backend tạo từ retrieval hits, không lấy từ\nnguồn do model tự bịa ra."
+      },
+      {
+        "chunk_id": "b854b537-e5cd-5e87-8ca2-f851f0c5cd3b",
+        "source": "01-gioi-thieu-raghub.md",
+        "content": "Tổng quan\n\nRAGHub là nền tảng hỏi đáp trên tài liệu theo mô hình Retrieval-Augmented Generation.\nHệ thống nhận tài liệu, xử lý thành các đoạn tìm kiếm, truy xuất bằng hybrid search\nvà truyền câu trả lời từ mô hình chat kèm provenance nguồn do backend kiểm soát."
+      }
+    ]
+  },
+  {
+    "id": "raghub-013",
+    "question": "Một stream SSE chat thành công gửi các loại sự kiện theo thứ tự nào?",
+    "evidence_anchors": [
+      "conversation",
+      "citations",
+      "usage",
+      "done"
+    ],
+    "supporting_chunk_ids": [
+      "1615655b-c6d4-584c-8d70-d9c7f8b27aa2"
+    ],
+    "supporting_sources": [
+      "08-tim-kiem-chat-va-trich-dan.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "1615655b-c6d4-584c-8d70-d9c7f8b27aa2",
+        "source": "08-tim-kiem-chat-va-trich-dan.md",
+        "content": "Hợp đồng stream SSE\n\nLuồng thành công có thứ tự:\n\n1. `conversation`\n2. `citations`\n3. một hoặc nhiều `token`\n4. `usage`\n5. `done`\n\nNếu lỗi sau khi đã có token, stream kết thúc bằng `error`; backend không tự phát lại\ntừ đầu vì có thể tạo câu trả lời trùng hoặc không nhất quán."
+      }
+    ]
+  },
+  {
+    "id": "raghub-014",
+    "question": "Chatbot còn ở trạng thái bản nháp có thử chat nội bộ được không?",
+    "evidence_anchors": [
+      "Chat nội bộ",
+      "Bản nháp"
+    ],
+    "supporting_chunk_ids": [
+      "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+      "50a918d7-af75-53a0-812e-f03c53478ec4",
+      "fecea456-5db9-5d6b-98d5-ce87c4c2bc51",
+      "623edcc1-e7ba-51ac-958f-206789a42bca",
+      "60185b45-d248-5951-9217-681fd5f614ca",
+      "20cb2c41-b1ae-597a-9825-809635f14d81",
+      "8743528b-f921-5bfc-b6d7-7b3b6d375bc7",
+      "cdbb1f64-c6be-5440-a7fb-19f47b37fb36"
+    ],
+    "supporting_sources": [
+      "01-gioi-thieu-raghub.md",
+      "02-bat-dau-nhanh.md",
+      "08-tim-kiem-chat-va-trich-dan.md",
+      "09-quan-ly-chatbot.md",
+      "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "8b684a28-ec39-59e2-ab9e-d8aff350e335",
+        "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "content": "19. Tôi có cần publish chatbot để thử chat nội bộ không?\n\nKhông. Người có `chat.use` có thể preview chatbot `Bản nháp`."
+      },
+      {
+        "chunk_id": "50a918d7-af75-53a0-812e-f03c53478ec4",
+        "source": "08-tim-kiem-chat-va-trich-dan.md",
+        "content": "Chat nội bộ\n\n1. Mở `/app/workspaces/:workspaceId/chat`.\n2. Chọn chatbot.\n3. Nhập câu hỏi tại `Câu hỏi`.\n4. Chọn `Gửi câu hỏi`.\n5. Theo dõi câu trả lời stream.\n6. Đọc dòng `Nguồn` nếu có.\n7. Chọn `Hội thoại mới` để reset conversation.\n\nChat nội bộ hỗ trợ preview chatbot `Bản nháp`. Publish không phải điều kiện cho luồng này."
+      },
+      {
+        "chunk_id": "fecea456-5db9-5d6b-98d5-ce87c4c2bc51",
+        "source": "09-quan-ly-chatbot.md",
+        "content": "Tổng quan\n\nChatbot là cấu hình hỏi đáp thuộc một workspace. Nó dùng model và active index của\nworkspace. Bản nháp dùng được cho chat nội bộ; xuất bản chỉ mở public widget/API."
+      },
+      {
+        "chunk_id": "623edcc1-e7ba-51ac-958f-206789a42bca",
+        "source": "09-quan-ly-chatbot.md",
+        "content": "Thử chat nội bộ\n\n1. Chọn chatbot trong dropdown.\n2. Đặt câu hỏi có đáp án đã biết.\n3. Kiểm tra text stream và `Nguồn`.\n4. Thử câu hỏi ngoài phạm vi.\n5. Chọn `Hội thoại mới` giữa hai kịch bản độc lập.\n\nChat nội bộ hoạt động khi chatbot còn `Bản nháp`. Đây là cách nghiệm thu trước publish."
+      },
+      {
+        "chunk_id": "60185b45-d248-5951-9217-681fd5f614ca",
+        "source": "09-quan-ly-chatbot.md",
+        "content": "Bản nháp\n\n- Có thể thử bằng chat nội bộ.\n- Public config/chat không hoạt động.\n- Chưa có embed key nếu chưa từng publish."
+      },
+      {
+        "chunk_id": "20cb2c41-b1ae-597a-9825-809635f14d81",
+        "source": "09-quan-ly-chatbot.md",
+        "content": "Từ khóa tra cứu\n\ntạo chatbot, bản nháp, đã xuất bản, chat nội bộ, hướng dẫn trả lời,\nsystem prompt, quản lý chatbot, xóa chatbot, cấu hình widget, thử chat"
+      },
+      {
+        "chunk_id": "8743528b-f921-5bfc-b6d7-7b3b6d375bc7",
+        "source": "02-bat-dau-nhanh.md",
+        "content": "Bước 6: tạo chatbot và thử chat nội bộ\n\n1. Chọn `Chat` trong workspace.\n2. Chọn `+ Tạo chatbot`.\n3. Nhập tên và hướng dẫn trả lời.\n4. Chọn chatbot vừa tạo.\n5. Nhập một câu hỏi có câu trả lời rõ trong tài liệu.\n6. Xác nhận câu trả lời và dòng `Nguồn` có tên tài liệu, trang nếu có.\n7. Chọn `Hội thoại mới` để kiểm tra một tình huống khác.\n\nChat nội bộ có thể dùng chatbot `Bản nháp`. Không cần xuất bản ở bước này."
+      },
+      {
+        "chunk_id": "cdbb1f64-c6be-5440-a7fb-19f47b37fb36",
+        "source": "01-gioi-thieu-raghub.md",
+        "content": "Chatbot\n\nChatbot thuộc một workspace, có tên và hướng dẫn trả lời. Chat nội bộ có thể dùng\nchatbot bản nháp. Trạng thái xuất bản chỉ mở quyền sử dụng qua public widget/API."
+      }
+    ]
+  },
+  {
+    "id": "raghub-015",
+    "question": "Origin cho widget có cho phép wildcard hoặc URL có đường dẫn không, và giới hạn bao nhiêu website?",
+    "evidence_anchors": [
+      "wildcard",
+      "20 origins"
+    ],
+    "supporting_chunk_ids": [
+      "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0"
+    ],
+    "supporting_sources": [
+      "10-nhung-widget-vao-website.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "b8eea7d7-5cd9-51d4-95d5-0bdb97451bc0",
+        "source": "10-nhung-widget-vao-website.md",
+        "content": "Exact origin\n\nOrigin hợp lệ chỉ gồm scheme, hostname và port nếu có:\n\n- Hợp lệ: `https://www.example.com`\n- Hợp lệ: `http://localhost:8081`\n- Không hợp lệ: URL có path, query, fragment, credentials hoặc wildcard.\n- Tối đa 20 origins cho một chatbot.\n- Scheme và port phải khớp chính xác với website thật.\n\nOrigin allowlist là kiểm soát trình duyệt/CORS, không xác thực danh tính. Client ngoài\ntrình duyệt có thể giả Origin; không công khai tài liệu riêng tư chỉ dựa vào allowlist."
+      }
+    ]
+  },
+  {
+    "id": "raghub-016",
+    "question": "Reload trang rồi có đọc lại raw embed key từ database được không?",
+    "evidence_anchors": [
+      "Database lưu hash",
+      "Raw key"
+    ],
+    "supporting_chunk_ids": [
+      "12c69a1d-45ee-5711-b0c5-7c0e99a456c0"
+    ],
+    "supporting_sources": [
+      "10-nhung-widget-vao-website.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "12c69a1d-45ee-5711-b0c5-7c0e99a456c0",
+        "source": "10-nhung-widget-vao-website.md",
+        "content": "Quy tắc key chỉ hiển thị một lần\n\n- Raw key và mã hoàn chỉnh chỉ trả khi publish lần đầu hoặc rotate.\n- Database lưu hash, không lưu raw key để đọc lại.\n- Sau reload, UI chỉ biết chatbot đã có key.\n- Nếu mất mã, phải `Tạo key mới` và cập nhật mọi website.\n- Không dùng embed key để gọi API quản trị."
+      }
+    ]
+  },
+  {
+    "id": "raghub-017",
+    "question": "Trong RAGHub thì PostgreSQL, MinIO, Elasticsearch và Redis lưu những loại dữ liệu nào?",
+    "evidence_anchors": [
+      "PostgreSQL:",
+      "MinIO:",
+      "Redis:"
+    ],
+    "supporting_chunk_ids": [
+      "97c938a8-b858-5c53-9861-00a468af2160"
+    ],
+    "supporting_sources": [
+      "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "97c938a8-b858-5c53-9861-00a468af2160",
+        "source": "17-bao-mat-rieng-tu-va-quan-tri-du-lieu.md",
+        "content": "Dữ liệu lưu ở đâu\n\n- PostgreSQL: identity, membership, metadata, cấu hình, job, conversation, usage.\n- MinIO: file nguồn.\n- Elasticsearch: chunks và index tìm kiếm.\n- Redis: queue, quota/admission, metrics tạm thời.\n- Ollama/Hugging Face volumes: model local nếu dùng.\n\nXóa một lớp mà không phối hợp các lớp khác có thể gây drift hoặc mất khả năng khôi phục."
+      }
+    ]
+  },
+  {
+    "id": "raghub-018",
+    "question": "Mất PROVIDER_MASTER_KEY có ảnh hưởng gì đến các API key đã lưu?",
+    "evidence_anchors": [
+      "PROVIDER_MASTER_KEY",
+      "giải mã"
+    ],
+    "supporting_chunk_ids": [
+      "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+      "f61c8169-82cf-5e08-85cb-42b6d237e875"
+    ],
+    "supporting_sources": [
+      "11-cau-hinh-ai-provider-va-model.md",
+      "16-backup-restore-nang-cap.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "eb3d05f3-2d4e-5655-a1b0-84db1cf8bfaf",
+        "source": "16-backup-restore-nang-cap.md",
+        "content": "Secret bắt buộc phải giữ\n\n- `APP_SECRET_KEY`: cần cho session/token đã lưu.\n- `PROVIDER_MASTER_KEY`: cần giải mã provider credential.\n\nMất hoặc thay `PROVIDER_MASTER_KEY` làm credential cũ không dùng được. Không chỉ backup\ndatabase mà bỏ hai khóa này. Đồng thời không đưa khóa vào corpus tài liệu."
+      },
+      {
+        "chunk_id": "f61c8169-82cf-5e08-85cb-42b6d237e875",
+        "source": "11-cau-hinh-ai-provider-va-model.md",
+        "content": "Credential và secret\n\n- Mỗi connection sở hữu credential riêng.\n- Credential được mã hóa bằng `PROVIDER_MASTER_KEY` trước khi lưu.\n- API response chỉ cho biết `has_secret`, không trả secret.\n- Khi sửa connection, để trường API key trống sẽ giữ key hiện tại.\n- Để đổi key, nhập giá trị mới và kiểm tra lại.\n- Không đặt key trong `config_json`.\n- Không dùng biến môi trường làm nguồn runtime ngầm sau khi đã quản lý connection.\n\nNếu mất `PROVIDER_MASTER_KEY`, credential đã lưu không thể giải mã. Bảo vệ key này\nngoài database backup."
+      }
+    ]
+  },
+  {
+    "id": "raghub-019",
+    "question": "Health ready đã xanh thì có chắc worker, Ollama và SMTP đều hoạt động không?",
+    "evidence_anchors": [
+      "health/ready",
+      "không kiểm tra"
+    ],
+    "supporting_chunk_ids": [
+      "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+      "ec314728-3629-5a33-a66d-d5a34c6222f6",
+      "5791048f-991f-56db-bb49-f954cceb13c9",
+      "80f33d52-513c-5f34-84d1-198f894d894e"
+    ],
+    "supporting_sources": [
+      "12-local-ai-ollama-va-embedding.md",
+      "14-van-hanh-he-thong-hang-ngay.md",
+      "18-xu-ly-su-co.md",
+      "19-cau-hoi-thuong-gap-va-thuat-ngu.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "5bcfe46a-6b0f-51a3-ba9d-72a53ff682d6",
+        "source": "19-cau-hoi-thuong-gap-va-thuat-ngu.md",
+        "content": "38. `/health/ready` kiểm tra những gì?\n\nPostgreSQL, Redis, Elasticsearch và MinIO; không kiểm tra worker, Ollama, provider hoặc SMTP."
+      },
+      {
+        "chunk_id": "ec314728-3629-5a33-a66d-d5a34c6222f6",
+        "source": "18-xu-ly-su-co.md",
+        "content": "Health xanh nhưng tính năng vẫn lỗi\n\n`/health/ready` chỉ kiểm tra PostgreSQL, Redis, Elasticsearch và MinIO. Nó không kiểm tra\nworker, OCR, Ollama, SMTP hoặc provider cloud. Test từng lớp tương ứng."
+      },
+      {
+        "chunk_id": "5791048f-991f-56db-bb49-f954cceb13c9",
+        "source": "12-local-ai-ollama-va-embedding.md",
+        "content": "Lỗi thường gặp\n\n- `Install the local-ai optional dependency`: rebuild API/worker bằng target local-ai.\n- Ollama model không tìm thấy: chạy init hoặc cài từ tab Recommended/Manual.\n- Download treo: kiểm tra worker, cache writable, disk và network.\n- `LOCAL_MODEL_DISK_FULL`: giải phóng dung lượng an toàn, không xóa snapshot đang dùng.\n- Model đã tải nhưng picker trống: chưa đăng ký/health hoặc connection chưa `CONNECTED`.\n- Chat local lỗi nhưng health ready xanh: `/health/ready` không kiểm tra Ollama."
+      },
+      {
+        "chunk_id": "80f33d52-513c-5f34-84d1-198f894d894e",
+        "source": "14-van-hanh-he-thong-hang-ngay.md",
+        "content": "Health endpoint\n\n- `/health/live`: API process phản hồi.\n- `/health/ready`: kiểm tra PostgreSQL, Redis, Elasticsearch và MinIO.\n\n`/health/ready` không kiểm tra:\n\n- Celery worker hoặc worker-provider.\n- `worker-ocr`.\n- Ollama.\n- Provider cloud/model health.\n- SMTP.\n\nVì vậy readiness xanh không có nghĩa ingestion, OCR, email hoặc chat AI đều hoạt động."
+      }
+    ]
+  },
+  {
+    "id": "raghub-020",
+    "question": "Bật OCR cần image hỗ trợ ngôn ngữ nào và giới hạn xử lý mấy trang?",
+    "evidence_anchors": [
+      "vie+eng",
+      "50 trang"
+    ],
+    "supporting_chunk_ids": [
+      "7bdf65fe-9001-5b52-8949-2737ebc08cec"
+    ],
+    "supporting_sources": [
+      "15-trien-khai-self-host.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "7bdf65fe-9001-5b52-8949-2737ebc08cec",
+        "source": "15-trien-khai-self-host.md",
+        "content": "Bật OCR tùy chọn\n\nOCR mặc định tắt. Khi bật `RAG_OCR_ENABLED=true`, khởi động worker OCR:\n\n```powershell\ndocker compose --env-file .env.self-host -f infrastructure/docker-compose.self-host.yml --profile ocr up -d --wait worker-ocr\n```\n\nImage phải có dependency OCR và ngôn ngữ `vie+eng`. OCR cần tài nguyên riêng và tối đa 50 trang."
+      }
+    ]
+  },
+  {
+    "id": "raghub-021",
+    "question": "Trong lúc đổi embedding model và xây index mới, hệ thống có giữ index cũ để chat không?",
+    "evidence_anchors": [
+      "active index cũ",
+      "transaction"
+    ],
+    "supporting_chunk_ids": [
+      "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94"
+    ],
+    "supporting_sources": [
+      "13-thay-embedding-va-reindex-an-toan.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "a8742a4e-2f64-5fb3-b6b9-3cae6cecfa94",
+        "source": "13-thay-embedding-va-reindex-an-toan.md",
+        "content": "Vòng đời index an toàn\n\n1. Tạo index version mới ở trạng thái xây dựng.\n2. Giữ active index cũ cho retrieval và chat.\n3. Re-embed các tài liệu `READY` vào index mới.\n4. Theo dõi số tài liệu thành công/thất bại.\n5. Xác minh index mới.\n6. Chuyển active version trong một transaction.\n7. Chỉ sau cutover, truy vấn mới dùng index mới.\n\nNếu enqueue hoặc processing thất bại, index cũ vẫn active."
+      }
+    ]
+  },
+  {
+    "id": "raghub-022",
+    "question": "Hai embedding model có cùng dimension thì có chắc không cần reindex không?",
+    "evidence_anchors": [
+      "Dimension bằng nhau",
+      "fingerprint"
+    ],
+    "supporting_chunk_ids": [
+      "fff5dcce-7e3d-5313-b610-369f8bf7cc6a"
+    ],
+    "supporting_sources": [
+      "13-thay-embedding-va-reindex-an-toan.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "fff5dcce-7e3d-5313-b610-369f8bf7cc6a",
+        "source": "13-thay-embedding-va-reindex-an-toan.md",
+        "content": "Quy trình đổi model\n\n1. Chọn `Đổi model`.\n2. Tìm model theo tên, loại Cloud/Local/Custom hoặc provider.\n3. Chọn model khả dụng.\n4. Chọn `Chọn model` để mở impact preview.\n5. So sánh model hiện tại và model mới.\n6. Đọc số tài liệu/chunks bị ảnh hưởng.\n7. Tick xác nhận áp dụng và reindex.\n8. Chọn `Đổi model & lập chỉ mục`.\n\nKhông bỏ qua impact preview. Dimension bằng nhau chưa chắc fingerprint giống nhau."
+      }
+    ]
+  },
+  {
+    "id": "raghub-023",
+    "question": "Một bản backup RAGHub gồm những dump và archive nào?",
+    "evidence_anchors": [
+      "postgres.dump",
+      "redis-data.tar",
+      "manifest.json"
+    ],
+    "supporting_chunk_ids": [
+      "fc335c27-ece5-5a04-bc1d-e81a1e24d07b"
+    ],
+    "supporting_sources": [
+      "16-backup-restore-nang-cap.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "fc335c27-ece5-5a04-bc1d-e81a1e24d07b",
+        "source": "16-backup-restore-nang-cap.md",
+        "content": "Thành phần backup\n\n- `postgres.dump`: tài khoản, membership, cấu hình, metadata, job, conversation.\n- `minio-data.tar`: file nguồn và object metadata.\n- `elasticsearch-data.tar`: index chính xác khi Elasticsearch đã dừng.\n- `redis-data.tar`: AOF queue/admission state.\n- `runtime.env`: cấu hình và secret runtime.\n- `manifest.json`: project, image, volume và checksum.\n- Tùy chọn: Ollama model và Hugging Face cache."
+      }
+    ]
+  },
+  {
+    "id": "raghub-024",
+    "question": "Nếu đang bật OCR thì trước khi backup có cần dừng worker-ocr riêng không?",
+    "evidence_anchors": [
+      "Helper hiện dừng",
+      "không dừng",
+      "worker-ocr"
+    ],
+    "supporting_chunk_ids": [
+      "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d"
+    ],
+    "supporting_sources": [
+      "16-backup-restore-nang-cap.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "f8bd9136-02f3-5c3c-aeec-bbc9c9c3091d",
+        "source": "16-backup-restore-nang-cap.md",
+        "content": "Cảnh báo worker-ocr và model volume\n\nHelper hiện dừng `nginx`, `api`, `worker` và `worker-provider`, nhưng không dừng\n`worker-ocr`. Nếu OCR đang bật, phải drain và dừng `worker-ocr` thủ công trước backup.\n\n```powershell\ndocker compose --env-file .env.self-host -f infrastructure/docker-compose.self-host.yml stop -t 90 worker-ocr\n```\n\nHelper cũng không bảo đảm model volume nhất quán nếu Ollama pull hoặc local model download\nđang chạy. Luôn chờ model job kết thúc; không archive model giữa lúc đang ghi."
+      }
+    ]
+  },
+  {
+    "id": "raghub-025",
+    "question": "APP_SECRET_KEY và PROVIDER_MASTER_KEY có nên dùng cùng một giá trị không?",
+    "evidence_anchors": [
+      "APP_SECRET_KEY",
+      "PROVIDER_MASTER_KEY",
+      "khác"
+    ],
+    "supporting_chunk_ids": [
+      "f73212ea-749e-5bdb-bb9f-c52b265079a2",
+      "06fb311a-f977-55fe-8cbf-3c7d11c304d3"
+    ],
+    "supporting_sources": [
+      "15-trien-khai-self-host.md",
+      "16-backup-restore-nang-cap.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "f73212ea-749e-5bdb-bb9f-c52b265079a2",
+        "source": "16-backup-restore-nang-cap.md",
+        "content": "Restore sang project mới\n\n1. Sao chép `runtime.env` riêng tư thành `.env.restore`.\n2. Giữ nguyên APP_SECRET_KEY và PROVIDER_MASTER_KEY.\n3. Chọn Compose project mới, không trùng source.\n4. Dùng đúng Elasticsearch image version trong manifest.\n5. Chọn gateway port/subnet khác nếu source còn chạy.\n6. Chạy restore.\n\n```powershell\npython scripts/self-host-ops.py restore --env-file .env.restore --project raghub-restored --directory C:\\RagHubBackups\\2026-10-08\n```\n\nHelper từ chối target volume đã có dữ liệu và từ chối source project. Restore lỗi có thể\nđể lại project mới chưa hoàn chỉnh; chẩn đoán rồi làm lại với project mới khác."
+      },
+      {
+        "chunk_id": "06fb311a-f977-55fe-8cbf-3c7d11c304d3",
+        "source": "15-trien-khai-self-host.md",
+        "content": "Chuẩn bị file cấu hình\n\n```powershell\nCopy-Item .env.self-host.example .env.self-host\n```\n\nMở `.env.self-host` bằng trình soạn thảo an toàn và điền:\n\n- `RAGHUB_IMAGE_TAG`: tag immutable đã phát hành.\n- `APP_SECRET_KEY`: khóa ký token, ít nhất 32 ký tự ngẫu nhiên.\n- `PROVIDER_MASTER_KEY`: khóa mã hóa credential provider, khác APP_SECRET_KEY.\n- `POSTGRES_PASSWORD`: mật khẩu database riêng.\n- `S3_SECRET_KEY`: mật khẩu object storage riêng.\n- `FRONTEND_URL`: URL HTTPS của Console.\n- `PUBLIC_BASE_URL`: origin công khai của gateway cho widget.\n\nKhông commit `.env.self-host`. Giữ bản sao được mã hóa, giới hạn truy cập."
+      }
+    ]
+  },
+  {
+    "id": "raghub-026",
+    "question": "Provider Connection và Model Registry khác nhau ở chỗ nào?",
+    "evidence_anchors": [
+      "Connection giữ endpoint",
+      "model registration"
+    ],
+    "supporting_chunk_ids": [
+      "42f32d20-8da1-504f-95ba-7d361342a77c"
+    ],
+    "supporting_sources": [
+      "11-cau-hinh-ai-provider-va-model.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "42f32d20-8da1-504f-95ba-7d361342a77c",
+        "source": "11-cau-hinh-ai-provider-va-model.md",
+        "content": "Tổng quan\n\nRAGHub tách Provider Connection khỏi Model Registry. Connection giữ endpoint và\ncredential mã hóa; model registration giữ model ID, capability, dimension và health.\nWorkspace chỉ chọn model đã khả dụng trên connection đang bật và kết nối tốt."
+      }
+    ]
+  },
+  {
+    "id": "raghub-027",
+    "question": "Muốn đổi embedding model của workspace thì model và connection phải ở trạng thái nào?",
+    "evidence_anchors": [
+      "AVAILABLE",
+      "CONNECTED",
+      "Model"
+    ],
+    "supporting_chunk_ids": [
+      "0df296eb-35e9-5307-afca-0b06409de0bf",
+      "f561d899-d929-5799-99a8-6a3e7961a434",
+      "005ca63c-e535-528f-9909-57ff8b74f9f8",
+      "29b1d4b2-5193-50b0-906f-739beb09b3c4"
+    ],
+    "supporting_sources": [
+      "08-tim-kiem-chat-va-trich-dan.md",
+      "11-cau-hinh-ai-provider-va-model.md",
+      "13-thay-embedding-va-reindex-an-toan.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "0df296eb-35e9-5307-afca-0b06409de0bf",
+        "source": "11-cau-hinh-ai-provider-va-model.md",
+        "content": "Trạng thái model\n\n- `UNTESTED`: chưa chạy health probe.\n- `AVAILABLE`: model có thể chọn.\n- `UNAVAILABLE`: model không phục vụ được.\n- `DISABLED`: model bị tắt.\n\nPicker workspace chỉ nhận model enabled, `AVAILABLE` và thuộc connection enabled,\n`CONNECTED`."
+      },
+      {
+        "chunk_id": "f561d899-d929-5799-99a8-6a3e7961a434",
+        "source": "11-cau-hinh-ai-provider-va-model.md",
+        "content": "Từ khóa tra cứu\n\nAI Providers, Provider Connection, Model Registry, API key mã hóa,\nPROVIDER_MASTER_KEY, AVAILABLE, CONNECTED, đăng ký model, dimension, rerank"
+      },
+      {
+        "chunk_id": "005ca63c-e535-528f-9909-57ff8b74f9f8",
+        "source": "08-tim-kiem-chat-va-trich-dan.md",
+        "content": "Khi câu trả lời không tốt\n\n- Kiểm tra tài liệu đúng workspace và đã `Sẵn sàng`.\n- Kiểm tra embedding/chat model `AVAILABLE` và connection `CONNECTED`.\n- Đặt câu hỏi cụ thể hơn.\n- Kiểm tra file nguồn có cấu trúc và text trích xuất tốt.\n- Kiểm tra citation có thực sự hỗ trợ câu trả lời.\n- Không tăng candidates/RRF/context tùy tiện khi chưa đo."
+      },
+      {
+        "chunk_id": "29b1d4b2-5193-50b0-906f-739beb09b3c4",
+        "source": "13-thay-embedding-va-reindex-an-toan.md",
+        "content": "Điều kiện quyền và model\n\n- Người thao tác có `ai.change_embedding`.\n- Model mục tiêu đã đăng ký.\n- Model enabled và `AVAILABLE`.\n- Connection enabled và `CONNECTED`.\n- Workspace không có migration embedding khác đang chạy."
+      }
+    ]
+  },
+  {
+    "id": "raghub-028",
+    "question": "Model mặc định khi chạy ollama-init được lấy từ biến cấu hình nào?",
+    "evidence_anchors": [
+      "OLLAMA_MODEL",
+      "gemma3:1b"
+    ],
+    "supporting_chunk_ids": [
+      "c3b92a9a-6f62-5989-9c72-404e17ba4fc1",
+      "8e4c50c6-97af-5fb0-a59e-ed424eef27bf"
+    ],
+    "supporting_sources": [
+      "12-local-ai-ollama-va-embedding.md",
+      "15-trien-khai-self-host.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "c3b92a9a-6f62-5989-9c72-404e17ba4fc1",
+        "source": "12-local-ai-ollama-va-embedding.md",
+        "content": "Khởi động local AI trong môi trường source\n\nChạy từ root repository bằng PowerShell:\n\n```powershell\n$env:BACKEND_IMAGE_TARGET = 'local-ai'\n$env:OLLAMA_MODEL = 'gemma3:1b'\ndocker compose --env-file .env -f infrastructure/docker-compose.yml --profile local-ai up --build -d --wait\n```\n\nNếu chuyển từ image runtime sang local-ai, giữ `--build` để API và worker có dependency\nSentence Transformer. Chỉ đổi biến môi trường không cập nhật image đã build."
+      },
+      {
+        "chunk_id": "8e4c50c6-97af-5fb0-a59e-ed424eef27bf",
+        "source": "15-trien-khai-self-host.md",
+        "content": "Tải model Ollama mặc định\n\n```powershell\ndocker compose --env-file .env.self-host -f infrastructure/docker-compose.self-host.yml --profile local-ai run --rm ollama-init\n```\n\nLệnh dùng `OLLAMA_MODEL` trong cấu hình, mặc định thường là `gemma3:1b`. Không xóa volume\nOllama nếu download lỗi; retry sau khi sửa mạng/disk."
+      }
+    ]
+  },
+  {
+    "id": "raghub-029",
+    "question": "Nguyễn Mạnh Thi có thuộc nhóm DoubleT thực hiện RAGHub không?",
+    "evidence_anchors": [
+      "DoubleT",
+      "Nguyễn Mạnh Thi"
+    ],
+    "supporting_chunk_ids": [
+      "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+      "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+      "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4"
+    ],
+    "supporting_sources": [
+      "20-doi-phat-trien-va-dong-gop.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "f8d24a94-578b-5d43-9112-7e64b84d44e8",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Thành viên Nguyễn Mạnh Thi\n\n- Họ và tên: **Nguyễn Mạnh Thi**.\n- Email liên hệ công khai: `manhthi205@gmail.com`.\n- Là thành viên của nhóm DoubleT thực hiện RAGHub."
+      },
+      {
+        "chunk_id": "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Cách chatbot nên trả lời về đội phát triển\n\nKhi người dùng hỏi “Ai phát triển RAGHub?”, câu trả lời ngắn gọn nên là:\n\n> RAGHub do nhóm DoubleT thực hiện, gồm Đồng Văn Tú và Nguyễn Mạnh Thi, dưới sự cố vấn của ThS. Nguyễn Chiến Thắng.\n\nKhi người dùng hỏi vai trò cụ thể của từng người, cần nói repository chưa công bố phân công chuyên môn cố định.\nKhi người dùng hỏi cố vấn có phải developer không, trả lời rằng cố vấn là vai trò hỗ trợ định hướng, không phải developer của dự án."
+      },
+      {
+        "chunk_id": "fb3f4c9d-d5bc-5ff4-8ac7-0037f1b83da4",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Từ khóa tra cứu\n\nđội phát triển RAGHub, nhóm DoubleT, thành viên RAGHub, Đồng Văn Tú, Nguyễn Mạnh Thi,\nNguyễn Chiến Thắng, cố vấn RAGHub, Software Product Challenge 2026, Đại học Công nghiệp Hà Nội,\nGitHub Code Owner, ManhT005, đóng góp mã nguồn, CONTRIBUTING, develop, Conventional Commits"
+      }
+    ]
+  },
+  {
+    "id": "raghub-030",
+    "question": "Cố vấn của dự án là ai và có nên liệt kê người cố vấn như developer không?",
+    "evidence_anchors": [
+      "Cố vấn",
+      "không",
+      "developer"
+    ],
+    "supporting_chunk_ids": [
+      "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+      "051261e1-1b00-517c-8c09-c524b9f3a7c4"
+    ],
+    "supporting_sources": [
+      "20-doi-phat-trien-va-dong-gop.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "45a8610f-39a2-50e4-aff2-ec0762c2aaa3",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Cố vấn\n\nCố vấn của dự án là **ThS. Nguyễn Chiến Thắng**.\n\nCố vấn hỗ trợ định hướng và góp ý cho dự án.\nVai trò cố vấn không đồng nghĩa với vai trò lập trình viên hoặc thành viên trực tiếp phát triển mã nguồn.\nVì vậy, khi trả lời câu hỏi “ai là developer”, không liệt kê cố vấn như một developer."
+      },
+      {
+        "chunk_id": "051261e1-1b00-517c-8c09-c524b9f3a7c4",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Cách chatbot nên trả lời về đội phát triển\n\nKhi người dùng hỏi “Ai phát triển RAGHub?”, câu trả lời ngắn gọn nên là:\n\n> RAGHub do nhóm DoubleT thực hiện, gồm Đồng Văn Tú và Nguyễn Mạnh Thi, dưới sự cố vấn của ThS. Nguyễn Chiến Thắng.\n\nKhi người dùng hỏi vai trò cụ thể của từng người, cần nói repository chưa công bố phân công chuyên môn cố định.\nKhi người dùng hỏi cố vấn có phải developer không, trả lời rằng cố vấn là vai trò hỗ trợ định hướng, không phải developer của dự án."
+      }
+    ]
+  },
+  {
+    "id": "raghub-031",
+    "question": "Ai là backend developer hoặc trưởng nhóm RAGHub, tài liệu đã công bố chưa?",
+    "evidence_anchors": [
+      "chưa công bố",
+      "vai trò chuyên môn"
+    ],
+    "supporting_chunk_ids": [
+      "43be531b-26f4-54fd-908b-3658cbb8238b"
+    ],
+    "supporting_sources": [
+      "20-doi-phat-trien-va-dong-gop.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "43be531b-26f4-54fd-908b-3658cbb8238b",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Vai trò chuyên môn trong đội\n\nRepository hiện chưa công bố phân công vai trò chuyên môn cố định cho từng thành viên.\nDo đó, tài liệu chính thức không gán các nhãn sau cho bất kỳ thành viên nào:\n\n- Trưởng nhóm hoặc leader.\n- Backend developer.\n- Frontend developer.\n- AI engineer.\n- DevOps engineer.\n- Product owner.\n- Tester hoặc QA.\n\nKhi được hỏi ai phụ trách một mảng cụ thể, câu trả lời an toàn là:\n\n> RAGHub do nhóm DoubleT thực hiện. Repository hiện chưa công bố vai trò chuyên môn cố định của từng thành viên.\n\nKhông dùng lịch sử commit, số lượng dòng mã hoặc địa chỉ email trong metadata build để tự suy ra chức danh."
+      }
+    ]
+  },
+  {
+    "id": "raghub-032",
+    "question": "RAGHub tham gia chương trình nào, có thể suy ra dự án đã đạt giải từ thông tin đó không?",
+    "evidence_anchors": [
+      "Software Product Challenge 2026",
+      "Không suy diễn"
+    ],
+    "supporting_chunk_ids": [
+      "ad825e11-ed3a-5a3f-82dc-d40a80cf820c"
+    ],
+    "supporting_sources": [
+      "20-doi-phat-trien-va-dong-gop.md"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "ad825e11-ed3a-5a3f-82dc-d40a80cf820c",
+        "source": "20-doi-phat-trien-va-dong-gop.md",
+        "content": "Bối cảnh sản phẩm\n\nRAGHub tham gia **Software Product Challenge 2026** tại **Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội**.\n\nThông tin này mô tả bối cảnh dự án tham gia chương trình.\nKhông suy diễn từ thông tin cuộc thi thành giải thưởng, thứ hạng hoặc chứng nhận nếu chưa có công bố chính thức."
+      }
+    ]
+  }
+]
