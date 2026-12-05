@@ -1,0 +1,33 @@
+id,question,mrr_off,mrr_on,hit_off,hit_on,ms_off,ms_on
+raghub-001,Tôi có tự đăng ký tài khoản RAGHub từ màn hình đăng nhập được không?,1.0,1.0,1.0,1.0,195.3707537613809,750.2775117754936
+raghub-002,Access token và phiên refresh mặc định tồn tại bao lâu?,1.0,1.0,1.0,1.0,41.423060931265354,987.519281450659
+raghub-003,Mật khẩu của tài khoản Owner tạo qua setup phải dài bao nhiêu ký tự?,1.0,1.0,1.0,1.0,60.03901921212673,1332.438179757446
+raghub-004,Đổi mật khẩu xong thì các phiên đăng nhập cũ có còn dùng được không?,1.0,1.0,1.0,1.0,51.90390860661864,1136.8153968360275
+raghub-005,Người có role WORKSPACE_ADMIN có tự nhìn thấy tất cả workspace không?,0.3333333333333333,0.3333333333333333,1.0,1.0,44.008666183799505,643.9751444850117
+raghub-006,Muốn gán và sửa quyền thành viên trong workspace thì cần quyền nào?,0.5,1.0,1.0,1.0,49.91421406157315,2625.6595994345844
+raghub-007,RAGHub đang chia mỗi chunk bao nhiêu token và overlap bao nhiêu?,0.3333333333333333,1.0,1.0,1.0,48.909659031778574,969.4999365601689
+raghub-008,Một PDF tối đa bao nhiêu trang và được OCR nhiều nhất bao nhiêu trang?,1.0,1.0,1.0,1.0,54.231388261541724,1464.5870733074844
+raghub-009,File Excel được phép có tối đa bao nhiêu sheet và bao nhiêu ô dữ liệu?,0.5,1.0,1.0,1.0,45.381506672129035,1355.8196679223329
+raghub-010,Tại sao nút tải tài liệu lên bị khóa khi workspace chưa chọn model embedding?,1.0,1.0,1.0,1.0,48.81959757767618,1019.0821185242385
+raghub-011,"Sau khi upload, tài liệu đi qua những trạng thái nào trước khi sẵn sàng để chat?",0.0,0.0,0.0,0.0,47.75771009735763,1652.1598645485938
+raghub-012,Nguồn trích dẫn trong câu trả lời do backend quản lý hay do model tự tạo?,0.25,1.0,1.0,1.0,69.1408512648195,1043.5268150176853
+raghub-013,Một stream SSE chat thành công gửi các loại sự kiện theo thứ tự nào?,1.0,1.0,1.0,1.0,70.38575084879994,1043.6194736976177
+raghub-014,Chatbot còn ở trạng thái bản nháp có thử chat nội bộ được không?,1.0,1.0,1.0,1.0,68.18231800571084,1212.4193164054304
+raghub-015,"Origin cho widget có cho phép wildcard hoặc URL có đường dẫn không, và giới hạn bao nhiêu website?",1.0,1.0,1.0,1.0,77.57442444562912,1514.3897731322795
+raghub-016,Reload trang rồi có đọc lại raw embed key từ database được không?,0.5,1.0,1.0,1.0,36.70569066889584,814.0938256401569
+raghub-017,"Trong RAGHub thì PostgreSQL, MinIO, Elasticsearch và Redis lưu những loại dữ liệu nào?",1.0,1.0,1.0,1.0,43.810280971229076,1263.192289043218
+raghub-018,Mất PROVIDER_MASTER_KEY có ảnh hưởng gì đến các API key đã lưu?,0.5,1.0,1.0,1.0,60.52815821021795,1439.0885350294411
+raghub-019,"Health ready đã xanh thì có chắc worker, Ollama và SMTP đều hoạt động không?",1.0,1.0,1.0,1.0,92.05177263356745,1676.3299794401973
+raghub-020,Bật OCR cần image hỗ trợ ngôn ngữ nào và giới hạn xử lý mấy trang?,1.0,1.0,1.0,1.0,125.33956160768867,1616.5007285308093
+raghub-021,"Trong lúc đổi embedding model và xây index mới, hệ thống có giữ index cũ để chat không?",0.25,0.3333333333333333,1.0,1.0,41.64356482215226,1075.1799372956157
+raghub-022,Hai embedding model có cùng dimension thì có chắc không cần reindex không?,0.2,0.3333333333333333,1.0,1.0,38.829348515719175,1124.134780606255
+raghub-023,Một bản backup RAGHub gồm những dump và archive nào?,1.0,1.0,1.0,1.0,40.38995737209916,1474.126427900046
+raghub-024,Nếu đang bật OCR thì trước khi backup có cần dừng worker-ocr riêng không?,0.25,0.5,1.0,1.0,53.14197461120784,1348.655400564894
+raghub-025,APP_SECRET_KEY và PROVIDER_MASTER_KEY có nên dùng cùng một giá trị không?,0.0,0.0,0.0,0.0,55.1474888343364,1292.9507188964635
+raghub-026,Provider Connection và Model Registry khác nhau ở chỗ nào?,0.5,1.0,1.0,1.0,42.66516771167517,1688.8051945716143
+raghub-027,Muốn đổi embedding model của workspace thì model và connection phải ở trạng thái nào?,0.3333333333333333,1.0,1.0,1.0,52.142546279355884,1120.6081544514745
+raghub-028,Model mặc định khi chạy ollama-init được lấy từ biến cấu hình nào?,1.0,1.0,1.0,1.0,82.36594451591372,1314.5677314605564
+raghub-029,Nguyễn Mạnh Thi có thuộc nhóm DoubleT thực hiện RAGHub không?,1.0,1.0,1.0,1.0,44.67082512564957,881.3759377226233
+raghub-030,Cố vấn của dự án là ai và có nên liệt kê người cố vấn như developer không?,1.0,1.0,1.0,1.0,55.07258232682943,1249.212920665741
+raghub-031,"Ai là backend developer hoặc trưởng nhóm RAGHub, tài liệu đã công bố chưa?",1.0,1.0,1.0,1.0,33.46717241220176,1060.6098489370197
+raghub-032,"RAGHub tham gia chương trình nào, có thể suy ra dự án đã đạt giải từ thông tin đó không?",1.0,1.0,1.0,1.0,40.76658096164465,1183.9622270781547

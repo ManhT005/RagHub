@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "unchanged": 21,
+    "improved": 11
+  },
+  "paired_mrr_delta": 0.1578125,
+  "paired_mrr_delta_bootstrap_95_ci": [
+    0.07447916666666667,
+    0.24479166666666669
+  ],
+  "bootstrap_unit": "question, averaging repeats within each question",
+  "rankings_stable_between_repeats": true
+}

@@ -1,0 +1,27 @@
+{
+  "benchmark": "EduCoQA",
+  "source_repository": "https://github.com/longstnguyen/ViRE.git",
+  "source_revision": "60ea7155134eaa426ab1d0a82d2bbbf327d1b470",
+  "dataset_path": "data/EduCoQA.csv",
+  "dataset_sha256": "61160c0482ef211471acbd8bee3aacbc636867e6e2b210707f33a0b4b5e20ac4",
+  "dataset_license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "paper_url": "https://aclanthology.org/2026.findings-eacl.110/",
+  "sample_seed": 42,
+  "max_samples": 1000,
+  "ks": "1,10,20",
+  "error_k": 20,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "dense_backend": "sbert",
+  "dense_model": "intfloat/multilingual-e5-large",
+  "fusion": "alpha",
+  "alpha": 0.7,
+  "protocol_source": "scripts/eval_full.sh",
+  "constraints_path": "backend/benchmarks/educoqa-vire-constraints.txt",
+  "published_reference": {
+    "bm25_mrr_at_10": 0.2309,
+    "best_dense_mrr_at_10": 0.3422,
+    "best_hybrid_mrr_at_10": 0.3524
+  }
+}

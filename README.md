@@ -21,6 +21,7 @@ RagHub là sản phẩm của **nhóm DoubleT** tham gia **Software Product Chal
 - [Thiết lập để sử dụng](#thiết-lập-để-sử-dụng)
 - [Nhúng chatbot vào website](#nhúng-chatbot-vào-website)
 - [AI provider và AI cục bộ](#ai-provider-và-ai-cục-bộ)
+- [Chất lượng truy xuất](#chất-lượng-truy-xuất)
 - [Bảo mật](#bảo-mật)
 - [Phát triển và kiểm tra](#phát-triển-và-kiểm-tra)
 - [Cấu trúc dự án](#cấu-trúc-dự-án)
@@ -193,6 +194,33 @@ docker compose --env-file .env -f infrastructure/docker-compose.yml --profile lo
 ```
 
 Sau đó tạo embedding provider `LOCAL_SENTENCE_TRANSFORMER` và chat provider `OLLAMA` với cùng tên model, gắn cả hai vào workspace. Image `runtime` mặc định không cài Sentence Transformers. Biến thể GPU có file [`infrastructure/docker-compose.gpu.yml`](infrastructure/docker-compose.gpu.yml).
+
+## Chất lượng truy xuất
+
+Benchmark chẩn đoán gần nhất chạy ngày **21/11/2026 UTC** trên workspace RAGHub gồm 21 tài liệu READY (370 chunks) và 32 câu hỏi có evidence được lưu kèm. Với hybrid retrieval, bật reranking CPU `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` cải thiện chất lượng xếp hạng mà không làm thay đổi Hit@5:
+
+| Chỉ số | Không reranking | Có reranking | Chênh lệch |
+| --- | ---: | ---: | ---: |
+| Hit@5 | 93.75% | 93.75% | +0.00 điểm % |
+| Recall@5 | 84.24% | 88.41% | +4.17 điểm % |
+| MRR@5 | 70.16% | 85.94% | +15.78 điểm % |
+| NDCG@5 | 71.24% | 83.82% | +12.57 điểm % |
+| Retrieval p50 | 45.4 ms | 1140.5 ms | +1095.1 ms |
+| Retrieval p95 | 129.7 ms | 1838.8 ms | +1709.1 ms |
+
+Reranker cải thiện MRR ở 11/32 câu, không làm giảm MRR ở câu nào và chạy thành công 64/64 lượt. Đây là benchmark chẩn đoán với nhãn draft, không phải release gate hay phép đo chất lượng câu trả lời do LLM sinh. Bộ câu hỏi có ID chunk, tài liệu nguồn và nguyên văn evidence cho từng câu; xem [báo cáo đầy đủ](artifacts/raghub-rerank-20261121/report.md), [bộ evidence](artifacts/raghub-rerank-20261121/questions.json) và [kết quả raw](artifacts/raghub-rerank-20261121/results.json).
+
+### Benchmark ngoài: ViRE EduCoQA
+
+Ngày **05/12/2026 UTC**, pipeline benchmark được chạy trên toàn bộ **511 truy vấn** EduCoQA và **260 context** sau dedup, với seed 42. Cấu hình tốt nhất dùng `intfloat/multilingual-e5-large` kết hợp BM25 bằng score fusion α=0,7:
+
+| Phương pháp | P@1 | Recall@10 | MRR@10 | NDCG@10 | Recall@20 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 15,85% | 47,55% | 24,98% | 30,34% | 59,88% |
+| E5 dense | 23,87% | 53,82% | 32,69% | 37,71% | 65,56% |
+| **E5 + BM25 hybrid** | **25,24%** | **60,47%** | **35,24%** | **41,19%** | **70,06%** |
+
+Kết quả E5 hybrid khớp với mốc tốt nhất được công bố trong [ViRE](https://github.com/longstnguyen/ViRE) trên EduCoQA. Đây là benchmark retrieval bên ngoài, không phải phép đo chất lượng câu trả lời cuối, không thay thế release gate HaUI và chưa đồng nghĩa model embedding production đã được chuyển sang E5. EduCoQA dùng giấy phép **CC BY-NC 4.0**; xem [hướng dẫn tái lập](docs/benchmark-educoqa.md) và [báo cáo lần chạy](artifacts/educoqa-vire-20261204/report.md).
 
 ## Bảo mật
 
