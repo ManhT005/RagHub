@@ -1,7 +1,16 @@
 {
-  "dataset_revision": "haui-active-v1-draft",
+  "dataset_revision": "haui-assistant-100-draft",
   "workspace": "HaUI Assistant",
-  "scope": "15 active documents / 1197 indexed chunks as of 2026-10-09",
-  "review_status": "draft_chunk_mapping_required",
-  "questions_file": "questions.json"
+  "workspace_id": "76aa2470-9b82-4572-a8e5-a20023e9ea66",
+  "snapshot_date_utc": "2026-12-04",
+  "index_name": "raghub_chunks_76aa24709b824572a8e5a20023e9ea66_v0dd722b4a2a9",
+  "snapshot_sha256": "a99887453a926f09c003ef798dd1d8048b531f17f2d867aa431ed0894d2cad07",
+  "source_document_count": 52,
+  "source_chunk_count": 1332,
+  "case_count": 100,
+  "answerable_count": 90,
+  "negative_count": 10,
+  "review_status": "draft",
+  "questions_file": "questions.json",
+  "evidence_map_file": "evidence-map.json"
 }

@@ -1,35 +1,35 @@
-# HaUI active-v1 question bank
+# Bộ benchmark HaUI Assistant — 100 câu
 
-This is a 28-case draft benchmark for the 15 documents currently active in the
-`HaUI Assistant` workspace (snapshot: 2026-10-09). It deliberately excludes
-soft-deleted documents and duplicate versions.
+Bộ này dùng snapshot ngày 04/12/2026 của workspace HaUI Assistant, gồm 52 tài liệu và
+1.332 chunk. `manifest.json` ghi workspace, index và checksum của snapshot.
+Có 90 câu có đáp án theo tài liệu và 10 tình huống cần hỏi lại hoặc thiếu dữ liệu.
+Tập `calibration` có 70 câu, tập `holdout` có 30 câu. Dùng tập calibration để
+chỉnh cấu hình rồi đo trên holdout.
 
-The file is not a release-quality golden set yet. An initial mapping from each
-answerable case to actual active-index chunk UUIDs is in
-`artifacts/haui_active_v1_evidence.auto.json`. It is suitable for a first
-retrieval run, but a domain reviewer should confirm it before a release gate.
-Each entry corresponds to the chunk(s) shown in the Admin chat source panel
-(C1, C2, ...):
+- [questions.json](questions.json): câu hỏi, đáp án kỳ vọng, tên tài liệu và trạng thái duyệt.
+- [evidence-map.json](evidence-map.json): ánh xạ ID câu có đáp án đến UUID chunk của snapshot.
+- [manifest.json](manifest.json): revision bộ câu hỏi và thông tin corpus.
 
-```json
-{
-  "ug-001": ["actual-chunk-uuid"],
-  "master-005": ["actual-chunk-uuid-a", "actual-chunk-uuid-b"]
-}
-```
-
-Only then can the retrieval metrics be computed against real chunks, e.g.:
+Chạy từ thư mục `backend/` với UUID tổ chức sở hữu workspace. Ví dụ dưới đây
+chạy tập holdout. Khi tinh chỉnh, đổi `holdout` thành `calibration` ở cả lệnh lọc
+và tên output, rồi khóa cấu hình trước khi chạy holdout.
 
 ```bash
-python scripts/run_retrieval_ablation.py \
+qa_file=$(mktemp)
+jq '[.[] | select(.split == "holdout")]' \
+  tests/fixtures/benchmark/haui_active_v1/questions.json > "$qa_file"
+python3 scripts/run_retrieval_ablation.py \
   --organization-id <organization-uuid> \
-  --workspace-id <workspace-uuid> \
-  --qa tests/fixtures/benchmark/haui_active_v1/questions.json \
-  --evidence-map artifacts/haui_active_v1_evidence.auto.json \
-  --out ../artifacts/haui_active_v1_retrieval.json
+  --workspace-id 76aa2470-9b82-4572-a8e5-a20023e9ea66 \
+  --qa "$qa_file" \
+  --evidence-map tests/fixtures/benchmark/haui_active_v1/evidence-map.json \
+  --out ../artifacts/haui-assistant-100-holdout-retrieval.json
 ```
 
-`questions.json` is intentionally not passed directly to
-`run_production_eval.py`: that runner expects a self-contained corpus manifest
-and reviewed reference facts. After review, promote this bank by adding
-`expected_facts`, `supporting_chunk_ids`, and a corpus manifest snapshot.
+Runner chỉ tra evidence theo ID câu đang chạy, nên có thể dùng map đầy đủ cho cả hai tập.
+
+Đối chiếu UUID với index hiện tại trước khi chạy. Nếu workspace đã lập chỉ mục
+lại hoặc thay tài liệu, cần ánh xạ lại bằng chứng. Nhãn đang ở trạng thái nháp
+và cần người có chuyên môn xác nhận trước khi dùng cho release gate. Các chỉ số
+retrieval của runner tính trên câu có đáp án. Dùng trường `expected_behavior`
+để rà riêng cách chatbot xử lý 10 câu còn lại.
