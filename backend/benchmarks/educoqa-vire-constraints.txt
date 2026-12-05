@@ -1,0 +1,19 @@
+# Direct ViRE dependencies pinned for the benchmark environment.
+numpy==2.5.5
+pandas==3.1.2
+tiktoken==0.12.0
+scikit-learn==1.9.1
+rank-bm25==0.2.2
+faiss-cpu==1.16.0
+tqdm==4.67.1
+scipy==1.18.1
+
+# Dense/hybrid direct dependencies.
+sentence-transformers==5.0.0
+torch==2.9.0
+transformers==4.57.0
+accelerate==1.0.0
+huggingface-hub==0.36.0
+safetensors==0.7.0
+einops==0.8.0
+tokenizers==0.22.0
