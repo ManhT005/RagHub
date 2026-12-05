@@ -90,4 +90,3 @@ estimates must not be interpreted as a statistically qualified release gate.
 3. Run BM25, current dense, and current hybrid baselines without reranking.
 4. Stabilize reranker capacity and rerun paired comparisons.
 5. Continue domain review and expansion of HaUI Golden independently.
-
