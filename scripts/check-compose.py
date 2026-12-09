@@ -38,7 +38,7 @@ def resolve(entrypoint, env_file, overrides=None, expect_success=True):
     result = subprocess.run(
         ["docker", "compose", "--env-file", env_file,
          *[arg for path in ([entrypoint] if isinstance(entrypoint, str) else entrypoint) for arg in ("-f", path)],
-         "--profile", "local-ai", "--profile", "ocr", "config", "--format", "json"],
+         "--profile", "local-ai", "--profile", "ocr", "--profile", "demo", "config", "--format", "json"],
         cwd=ROOT, env={**CLEAN_ENV, **(overrides or {})},
         capture_output=True, text=True, encoding="utf-8", check=False,
     )

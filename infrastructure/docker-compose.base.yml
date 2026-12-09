@@ -357,6 +357,8 @@ services:
       timeout: 5s
       retries: 10
   widget-demo:
+    profiles:
+      - demo
     restart: unless-stopped
     image: ${RAGHUB_IMAGE_PREFIX:-ghcr.io/manht005/raghub}/widget-demo:${RAGHUB_IMAGE_TAG:-develop}
     logging: *default-logging
@@ -373,8 +375,6 @@ services:
       admin-web:
         condition: service_healthy
       chat-widget:
-        condition: service_healthy
-      widget-demo:
         condition: service_healthy
       api:
         condition: service_healthy
